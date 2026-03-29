@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HGGSP — Revision Bac Blanc Complete</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Serif+Display&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#faf8f5;--card:#ffffff;--card2:#f5f1ec;--card-border:#e8e0d6;
+  --accent:#d4a574;--accent-hover:#c4915e;
+  --green:#6b8f71;--green-bg:rgba(107,143,113,.1);
+  --red:#c17c60;--red-bg:rgba(193,124,96,.1);
+  --orange:#c4915e;--orange-bg:rgba(196,145,94,.12);
+  --navy:#1a1a2e;--text:#2d2d3a;--muted:#6b6b7b;--dim:#9a9aaa;
+  --t1:#4a7c9b;--t2:#b85450;--t3:#7c6b8a;--t5:#5a7d5a;
+  --shadow:0 2px 20px rgba(26,26,46,.06);
+  --shadow-lg:0 8px 40px rgba(26,26,46,.1);
+  --radius:16px;
+  --transition:all .3s cubic-bezier(.4,0,.2,1);
+}
+body{
+  font-family:'DM Sans',system-ui,sans-serif;
+  background:var(--bg);color:var(--text);min-height:100vh;
+  position:relative;overflow-x:hidden;
+}
+body::before{
+  content:'';position:fixed;top:0;left:0;width:100%;height:100%;
+  opacity:.35;pointer-events:none;z-index:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+}
+.container{max-width:880px;margin:0 auto;padding:24px 20px;position:relative;z-index:1}
+
+/* Header */
+.site-header{text-align:center;margin-bottom:36px;padding:32px 0 24px}
+.site-header h1{
+  font-family:'DM Serif Display',serif;font-size:2.2rem;color:var(--navy);
+  letter-spacing:-.02em;margin-bottom:4px;
+}
+.site-header .subtitle{color:var(--muted);font-size:.88rem;letter-spacing:.04em;margin-bottom:0}
+.streak-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  margin-top:12px;padding:6px 16px;
+  background:linear-gradient(135deg,#fef3e2,#fde8d0);
+  border:1px solid #f0d9b5;border-radius:20px;
+  font-size:.82rem;font-weight:600;color:var(--accent-hover);
+}
+.streak-badge svg{width:16px;height:16px}
+
+/* Navigation */
+.nav-bar{
+  display:flex;gap:0;margin-bottom:32px;border-bottom:2px solid var(--card-border);
+  overflow-x:auto;-webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+}
+.nav-bar::-webkit-scrollbar{display:none}
+.nav-tab{
+  padding:12px 20px;background:none;border:none;border-bottom:3px solid transparent;
+  color:var(--muted);font-family:'DM Sans',sans-serif;font-size:.9rem;font-weight:600;
+  cursor:pointer;transition:var(--transition);white-space:nowrap;margin-bottom:-2px;
+  letter-spacing:.01em;
+}
+.nav-tab:hover{color:var(--navy)}
+.nav-tab.active{color:var(--navy);border-bottom-color:var(--accent)}
+
+/* Mobile bottom nav */
+.mobile-nav{
+  display:none;position:fixed;bottom:0;left:0;right:0;z-index:100;
+  background:var(--card);border-top:1px solid var(--card-border);
+  padding:6px 0 env(safe-area-inset-bottom,6px);
+  box-shadow:0 -4px 20px rgba(26,26,46,.08);
+}
+.mobile-nav-inner{display:flex;justify-content:space-around;align-items:center}
+.mobile-nav-btn{
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  padding:6px 8px;border:none;background:none;cursor:pointer;
+  color:var(--muted);font-size:.65rem;font-weight:600;transition:var(--transition);
+}
+.mobile-nav-btn svg{width:20px;height:20px;stroke-width:1.5}
+.mobile-nav-btn.active{color:var(--accent)}
+
+/* Cards */
+.card{
+  background:var(--card);border-radius:var(--radius);padding:28px;
+  margin-bottom:20px;box-shadow:var(--shadow);
+  border:1px solid var(--card-border);transition:var(--transition);
+}
+.card-inner{background:var(--card2);border-radius:12px;padding:18px;margin:12px 0;border:1px solid var(--card-border)}
+.section-title{
+  font-family:'DM Serif Display',serif;font-size:1.4rem;color:var(--navy);
+  margin-bottom:6px;letter-spacing:-.01em;
+}
+.section-desc{color:var(--muted);font-size:.85rem;margin-bottom:18px;line-height:1.5}
+h3{font-family:'DM Serif Display',serif;font-size:1.1rem;margin:16px 0 10px;color:var(--navy)}
+
+/* Theme buttons */
+.theme-select{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.theme-btn{
+  padding:7px 16px;border:1.5px solid var(--card-border);background:var(--card);
+  color:var(--muted);border-radius:20px;cursor:pointer;font-size:.82rem;
+  font-weight:600;transition:var(--transition);font-family:'DM Sans',sans-serif;
+}
+.theme-btn:hover{border-color:var(--accent);color:var(--accent)}
+.theme-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.theme-btn[data-theme="t1"].active{background:var(--t1);border-color:var(--t1)}
+.theme-btn[data-theme="t2"].active{background:var(--t2);border-color:var(--t2)}
+.theme-btn[data-theme="t3"].active{background:var(--t3);border-color:var(--t3)}
+.theme-btn[data-theme="t5"].active{background:var(--t5);border-color:var(--t5)}
+
+/* Quiz */
+.question{font-size:1.05rem;margin-bottom:18px;line-height:1.6;color:var(--navy);font-weight:500}
+.options{display:flex;flex-direction:column;gap:10px}
+.option{
+  padding:14px 18px;border:2px solid var(--card-border);border-radius:12px;
+  cursor:pointer;transition:var(--transition);font-size:.92rem;line-height:1.5;
+  background:var(--card);position:relative;overflow:hidden;
+}
+.option::before{
+  content:'';position:absolute;inset:0;opacity:0;transition:opacity .2s;
+  background:linear-gradient(135deg,rgba(212,165,116,.06),transparent);
+}
+.option:hover:not(.disabled){border-color:var(--accent);transform:translateY(-1px);box-shadow:0 4px 12px rgba(212,165,116,.15)}
+.option:hover:not(.disabled)::before{opacity:1}
+.option:active:not(.disabled){transform:translateY(0)}
+.option.correct{border-color:var(--green);background:var(--green-bg);color:var(--green)}
+.option.correct::after{content:'✓';position:absolute;right:16px;top:50%;transform:translateY(-50%);font-weight:700;font-size:1.1rem}
+.option.wrong{border-color:var(--red);background:var(--red-bg);color:var(--red)}
+.option.wrong::after{content:'✗';position:absolute;right:16px;top:50%;transform:translateY(-50%);font-weight:700;font-size:1.1rem}
+.option.disabled{pointer-events:none;opacity:.85}
+.explanation{
+  margin-top:14px;padding:14px 18px;background:var(--card2);
+  border-left:4px solid var(--accent);border-radius:0 12px 12px 0;
+  font-size:.88rem;color:var(--muted);display:none;line-height:1.6;
+}
+.explanation.show{display:block;animation:fadeSlideIn .3s ease}
+
+/* Buttons */
+.btn{
+  padding:11px 26px;background:var(--accent);color:#fff;border:none;
+  border-radius:10px;cursor:pointer;font-size:.9rem;transition:var(--transition);
+  font-weight:600;font-family:'DM Sans',sans-serif;letter-spacing:.01em;
+}
+.btn:hover{background:var(--accent-hover);transform:translateY(-1px);box-shadow:0 4px 16px rgba(212,165,116,.3)}
+.btn:active{transform:translateY(0)}
+.btn-sm{padding:8px 18px;font-size:.82rem;border-radius:8px}
+.btn-outline{background:transparent;border:2px solid var(--accent);color:var(--accent)}
+.btn-outline:hover{background:var(--accent);color:#fff}
+.btn-green{background:var(--green)}.btn-green:hover{background:#5a7d5f;box-shadow:0 4px 16px rgba(107,143,113,.3)}
+.btn-red{background:var(--red)}.btn-red:hover{background:#a96a52;box-shadow:0 4px 16px rgba(193,124,96,.3)}
+.btn-purple{background:var(--t3)}.btn-purple:hover{background:#6b5a78}
+.btn-navy{background:var(--navy)}.btn-navy:hover{background:#2a2a44}
+
+/* Score */
+.score-big{text-align:center;font-family:'DM Serif Display',serif;font-size:3rem;font-weight:400;margin:20px 0}
+.score-good{color:var(--green)}.score-ok{color:var(--orange)}.score-bad{color:var(--red)}
+
+/* Progress bar */
+.progress-bar{width:100%;height:5px;background:var(--card2);border-radius:3px;margin:14px 0;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--orange));border-radius:3px;transition:width .4s cubic-bezier(.4,0,.2,1)}
+
+/* Flashcard */
+.flashcard{perspective:1200px;cursor:pointer;margin:20px 0}
+.flashcard-inner{position:relative;width:100%;min-height:260px;transition:transform .6s cubic-bezier(.4,0,.2,1);transform-style:preserve-3d}
+.flashcard.flipped .flashcard-inner{transform:rotateY(180deg)}
+.flashcard-front,.flashcard-back{
+  position:absolute;width:100%;min-height:260px;backface-visibility:hidden;
+  border-radius:var(--radius);display:flex;align-items:center;justify-content:center;
+  padding:32px;text-align:center;font-size:1.05rem;line-height:1.7;
+}
+.flashcard-front{
+  background:linear-gradient(145deg,#faf8f5,#f0ebe3);
+  border:2px solid var(--accent);box-shadow:var(--shadow-lg);
+  font-family:'DM Serif Display',serif;font-size:1.15rem;color:var(--navy);
+}
+.flashcard-front::before{
+  content:'Cliquez pour retourner';position:absolute;bottom:16px;
+  font-family:'DM Sans',sans-serif;font-size:.75rem;color:var(--dim);font-style:italic;
+}
+.flashcard-back{
+  background:linear-gradient(145deg,#f0f4f1,#e8ede9);
+  border:2px solid var(--green);transform:rotateY(180deg);
+  white-space:pre-line;font-size:.95rem;color:var(--text);
+  box-shadow:var(--shadow-lg);text-align:left;
+}
+
+/* Stats grid */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:18px 0}
+.stat{text-align:center;padding:16px;background:var(--card2);border-radius:12px;border:1px solid var(--card-border)}
+.stat-num{font-family:'DM Serif Display',serif;font-size:1.6rem;color:var(--accent)}
+.stat-label{font-size:.78rem;color:var(--muted);margin-top:4px;font-weight:500}
+
+/* Nav buttons */
+.nav-buttons{display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+
+/* Timer - Circular SVG */
+.timer-container{display:flex;flex-direction:column;align-items:center;margin:24px 0}
+.timer-ring{position:relative;width:160px;height:160px}
+.timer-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.timer-ring circle{fill:none;stroke-width:6}
+.timer-ring .ring-bg{stroke:var(--card2)}
+.timer-ring .ring-fill{stroke:var(--accent);stroke-linecap:round;transition:stroke-dashoffset 1s linear,stroke .3s}
+.timer-ring .ring-fill.warning{stroke:var(--orange)}
+.timer-ring .ring-fill.danger{stroke:var(--red)}
+.timer-text{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  font-family:'DM Serif Display',serif;font-size:2.4rem;color:var(--navy);
+  font-variant-numeric:tabular-nums;
+}
+.timer-text.warning{color:var(--orange)}
+.timer-text.danger{color:var(--red)}
+
+/* Confidence */
+.confidence-btns{display:flex;gap:10px;justify-content:center;margin-top:16px}
+
+/* Fiche mode */
+.fiche-block{margin-bottom:8px}
+.fiche{
+  background:var(--card2);border-radius:12px;padding:18px;margin:10px 0;
+  font-size:.9rem;line-height:1.7;border:1px solid var(--card-border);
+  transition:var(--transition);
+}
+.fiche:hover{box-shadow:var(--shadow);transform:translateY(-1px)}
+.fiche h4{font-family:'DM Serif Display',serif;color:var(--navy);margin-bottom:8px;font-size:1rem}
+.fiche ul{margin-left:18px;margin-top:6px}
+.fiche li{margin-bottom:4px}
+.fiche .date{color:var(--orange);font-weight:600}
+.fiche .def{color:var(--green);font-weight:600}
+.fiche b{color:var(--navy)}
+
+/* Search */
+.search-box{
+  width:100%;padding:12px 18px;background:var(--card2);
+  border:2px solid var(--card-border);color:var(--text);
+  border-radius:12px;font-size:.92rem;margin-bottom:16px;
+  font-family:'DM Sans',sans-serif;transition:var(--transition);
+}
+.search-box:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px rgba(212,165,116,.15)}
+.search-box::placeholder{color:var(--dim)}
+
+/* Badge */
+.badge{display:inline-block;padding:3px 10px;border-radius:10px;font-size:.72rem;font-weight:600;margin-left:6px}
+.badge-green{background:var(--green-bg);color:var(--green)}
+.badge-orange{background:var(--orange-bg);color:var(--orange)}
+.badge-red{background:var(--red-bg);color:var(--red)}
+.badge-blue{background:rgba(74,124,155,.12);color:var(--t1)}
+
+/* Hidden */
+.hidden{display:none!important}
+
+/* Write area */
+textarea{
+  width:100%;min-height:140px;padding:14px 18px;background:var(--card2);
+  border:2px solid var(--card-border);color:var(--text);border-radius:12px;
+  font-size:.92rem;font-family:'DM Sans',sans-serif;resize:vertical;
+  line-height:1.6;transition:var(--transition);
+}
+textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px rgba(212,165,116,.15)}
+textarea::placeholder{color:var(--dim)}
+
+/* Page transitions */
+.mode-section{animation:fadeIn .35s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeSlideIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+
+/* Radial chart */
+.radial-chart{position:relative;width:180px;height:180px;margin:16px auto}
+.radial-chart svg{width:100%;height:100%;transform:rotate(-90deg)}
+.radial-chart circle{fill:none;stroke-width:12;stroke-linecap:round}
+.radial-chart .chart-bg{stroke:var(--card2)}
+.radial-chart .chart-fill{transition:stroke-dashoffset .8s cubic-bezier(.4,0,.2,1)}
+.radial-chart .chart-label{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  text-align:center;
+}
+.radial-chart .chart-pct{font-family:'DM Serif Display',serif;font-size:2.2rem;color:var(--navy);display:block}
+.radial-chart .chart-sub{font-size:.78rem;color:var(--muted);display:block}
+
+/* Theme color indicators for fiches */
+.fiche-block[data-theme="t1"] .fiche{border-left:4px solid var(--t1)}
+.fiche-block[data-theme="t2"] .fiche{border-left:4px solid var(--t2)}
+.fiche-block[data-theme="t3"] .fiche{border-left:4px solid var(--t3)}
+.fiche-block[data-theme="t5"] .fiche{border-left:4px solid var(--t5)}
+
+/* Test review */
+.test-review-item{
+  padding:12px 16px;margin:6px 0;border-radius:0 10px 10px 0;font-size:.88rem;line-height:1.6;
+}
+.test-review-ok{border-left:4px solid var(--green);background:var(--green-bg)}
+.test-review-fail{border-left:4px solid var(--red);background:var(--red-bg)}
+
+/* Keyboard hint */
+.kbd-hint{
+  display:inline-block;padding:2px 7px;background:var(--card2);
+  border:1px solid var(--card-border);border-radius:4px;
+  font-size:.7rem;font-weight:600;color:var(--dim);margin-left:4px;
+  font-family:'DM Sans',sans-serif;vertical-align:middle;
+}
+
+/* Responsive */
+@media(max-width:640px){
+  .container{padding:16px 14px;padding-bottom:80px}
+  .site-header h1{font-size:1.6rem}
+  .site-header{padding:20px 0 16px;margin-bottom:20px}
+  .nav-bar{display:none}
+  .mobile-nav{display:block}
+  .card{padding:20px;border-radius:14px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .timer-ring{width:130px;height:130px}
+  .timer-text{font-size:1.8rem}
+  .flashcard-front,.flashcard-back{min-height:220px;padding:24px}
+  .section-title{font-size:1.2rem}
+  .option{padding:12px 14px;font-size:.88rem}
+}
+@media(min-width:641px){.mobile-nav{display:none!important}}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<!-- Header -->
+<header class="site-header">
+<h1>HGGSP — Revision Bac Blanc</h1>
+<p class="subtitle">Quiz &bull; Flashcards &bull; Fiches &bull; Feynman &bull; Test Blanc &bull; Progression</p>
+<div class="streak-badge" id="streak-badge">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15l-4-4 1.41-1.41L11 14.17l6.59-6.59L19 9l-8 8z"/></svg>
+<span id="streak-text">0 jour</span>
+</div>
+</header>
+
+<!-- Desktop Navigation -->
+<nav class="nav-bar" id="nav-bar">
+<button class="nav-tab active" onclick="switchMode('quiz')">Quiz</button>
+<button class="nav-tab" onclick="switchMode('flashcards')">Flashcards</button>
+<button class="nav-tab" onclick="switchMode('fiches')">Fiches</button>
+<button class="nav-tab" onclick="switchMode('feynman')">Feynman</button>
+<button class="nav-tab" onclick="switchMode('test')">Test Blanc</button>
+<button class="nav-tab" onclick="switchMode('progress')">Progression</button>
+</nav>
+
+<!-- Mobile Bottom Nav -->
+<div class="mobile-nav">
+<div class="mobile-nav-inner">
+<button class="mobile-nav-btn active" data-mode="quiz" onclick="switchMode('quiz')">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+Quiz
+</button>
+<button class="mobile-nav-btn" data-mode="flashcards" onclick="switchMode('flashcards')">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+Flashcards
+</button>
+<button class="mobile-nav-btn" data-mode="fiches" onclick="switchMode('fiches')">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+Fiches
+</button>
+<button class="mobile-nav-btn" data-mode="feynman" onclick="switchMode('feynman')">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+Feynman
+</button>
+<button class="mobile-nav-btn" data-mode="test" onclick="switchMode('test')">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+Test
+</button>
+<button class="mobile-nav-btn" data-mode="progress" onclick="switchMode('progress')">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+Stats
+</button>
+</div>
+</div>
+
+<!-- ========== QUIZ ========== -->
+<div id="quiz-mode" class="mode-section">
+<div class="card">
+<h2 class="section-title">Quiz par theme</h2>
+<p class="section-desc">Testez vos connaissances theme par theme. <span class="kbd-hint">1-4</span> pour repondre.</p>
+<div class="theme-select" id="quiz-themes"></div>
+<div class="progress-bar"><div class="progress-fill" id="quiz-progress"></div></div>
+<div id="quiz-area"></div>
+<div id="quiz-result" class="hidden"></div>
+</div>
+</div>
+
+<!-- ========== FLASHCARDS ========== -->
+<div id="flashcards-mode" class="mode-section hidden">
+<div class="card">
+<h2 class="section-title">Flashcards — Rappel espace</h2>
+<p class="section-desc">Cliquez pour retourner. Evaluez votre connaissance pour prioriser les cartes difficiles. <span class="kbd-hint">&larr;&rarr;</span> pour naviguer.</p>
+<div class="theme-select" id="flash-themes"></div>
+<div style="text-align:center;color:var(--muted);font-size:.85rem;font-weight:500" id="flash-counter"></div>
+<div class="flashcard" id="flashcard" onclick="flipCard()">
+<div class="flashcard-inner">
+<div class="flashcard-front" id="flash-front"></div>
+<div class="flashcard-back" id="flash-back"></div>
+</div>
+</div>
+<div class="confidence-btns" id="confidence-btns" style="display:none">
+<button class="btn btn-sm btn-red" onclick="rateCard(0)">Pas su</button>
+<button class="btn btn-sm" style="background:var(--orange)" onclick="rateCard(1)">Hesite</button>
+<button class="btn btn-sm btn-green" onclick="rateCard(2)">Su !</button>
+</div>
+<div class="nav-buttons">
+<button class="btn btn-sm btn-outline" onclick="prevCard()">&larr; Precedent</button>
+<button class="btn btn-sm" onclick="nextCard()">Suivant &rarr;</button>
+</div>
+<div class="stats" id="flash-stats" style="margin-top:16px">
+<div class="stat"><div class="stat-num" id="fs-total">0</div><div class="stat-label">Total</div></div>
+<div class="stat"><div class="stat-num" style="color:var(--green)" id="fs-known">0</div><div class="stat-label">Maitrisees</div></div>
+<div class="stat"><div class="stat-num" style="color:var(--orange)" id="fs-unsure">0</div><div class="stat-label">A revoir</div></div>
+<div class="stat"><div class="stat-num" style="color:var(--red)" id="fs-unknown">0</div><div class="stat-label">Pas sues</div></div>
+</div>
+</div>
+</div>
+
+<!-- ========== FICHES ========== -->
+<div id="fiches-mode" class="mode-section hidden">
+<div class="card">
+<h2 class="section-title">Fiches de revision</h2>
+<p class="section-desc">Recherche instantanee dans toutes les notions, dates et acteurs.</p>
+<input type="text" class="search-box" id="fiche-search" placeholder="Rechercher une notion, date, acteur..." oninput="filterFiches()">
+<div class="theme-select" id="fiche-themes"></div>
+<div id="fiches-area"></div>
+</div>
+</div>
+
+<!-- ========== FEYNMAN ========== -->
+<div id="feynman-mode" class="mode-section hidden">
+<div class="card">
+<h2 class="section-title">Technique Feynman</h2>
+<p class="section-desc">Explique comme a un eleve de 3e. Si tu bloques, tu ne maitrises pas encore.</p>
+<div id="feynman-subject" class="card-inner" style="text-align:center;font-family:'DM Serif Display',serif;font-size:1.1rem;color:var(--navy);min-height:70px;display:flex;align-items:center;justify-content:center"></div>
+<div style="margin-top:16px">
+<textarea id="feynman-answer" placeholder="Explique cette notion simplement, comme si tu parlais a quelqu'un qui ne connait rien au sujet..."></textarea>
+</div>
+<div class="nav-buttons" style="margin-top:14px">
+<button class="btn btn-outline" onclick="newFeynman()">Nouveau sujet</button>
+<button class="btn btn-green" onclick="revealFeynman()">Voir la reponse</button>
+</div>
+<div id="feynman-answer-reveal" class="hidden" style="margin-top:16px">
+<div class="card-inner" id="feynman-correct" style="border-left:4px solid var(--green);line-height:1.7;font-size:.9rem;white-space:pre-line"></div>
+</div>
+</div>
+</div>
+
+<!-- ========== TEST BLANC ========== -->
+<div id="test-mode" class="mode-section hidden">
+<div class="card">
+<h2 class="section-title">Test Blanc Chronometre</h2>
+<p class="section-desc">25 questions aleatoires de tous les themes. 25 minutes. Score detaille a la fin.</p>
+<div id="test-setup" style="text-align:center;padding:20px 0">
+<button class="btn btn-navy" onclick="startTest()" style="padding:14px 40px;font-size:1rem">Commencer le test</button>
+</div>
+<div id="test-area" class="hidden">
+<div class="timer-container">
+<div class="timer-ring">
+<svg viewBox="0 0 160 160">
+<circle class="ring-bg" cx="80" cy="80" r="72"/>
+<circle class="ring-fill" id="timer-ring-fill" cx="80" cy="80" r="72" stroke-dasharray="452.39" stroke-dashoffset="0"/>
+</svg>
+<div class="timer-text" id="timer">25:00</div>
+</div>
+</div>
+<div class="progress-bar"><div class="progress-fill" id="test-progress"></div></div>
+<div id="test-questions"></div>
+<div style="text-align:center;margin-top:20px"><button class="btn btn-purple" onclick="submitTest()">Terminer le test</button></div>
+</div>
+<div id="test-result" class="hidden"></div>
+</div>
+</div>
+
+<!-- ========== PROGRESSION ========== -->
+<div id="progress-mode" class="mode-section hidden">
+<div class="card">
+<h2 class="section-title">Suivi de progression</h2>
+<div id="progress-chart"></div>
+<div class="stats" id="global-stats"></div>
+<h3>Historique des quiz</h3>
+<div id="quiz-history"></div>
+<h3 style="margin-top:20px">Flashcards — Notions a revoir en priorite</h3>
+<div id="weak-cards"></div>
+<div class="nav-buttons" style="margin-top:20px">
+<button class="btn btn-sm btn-red" onclick="if(confirm('Reinitialiser toute la progression ?')){localStorage.removeItem('hggsp_progress');localStorage.removeItem('hggsp_streak');location.reload()}">Reinitialiser</button>
+</div>
+</div>
+</div>
+
+</div><!-- end container -->
+
+<script>
+// ===== DATA =====
+const Q=[
+// T1 - Nouveaux espaces de conquête
+{t:"t1",q:"La Convention de Montego Bay (1982) définit :",o:["Les frontières terrestres des États","Le droit de la mer (ZEE, eaux territoriales, haute mer)","Le traité de non-prolifération nucléaire","Les droits de l'espace extra-atmosphérique"],a:1,e:"Elle définit les ZEE (370 km), eaux territoriales (22 km), zone contiguë et haute mer (biens communs)."},
+{t:"t1",q:"Le Traité de Washington (1967) sur l'espace pose combien de principes ?",o:["3","5","7","10"],a:1,e:"5 principes : l'espace n'appartient à personne, exploration libre, coopération, fins pacifiques, responsabilité des États."},
+{t:"t1",q:"Spoutnik (1957) est :",o:["Le 1er homme dans l'espace","Le 1er satellite artificiel (URSS)","La 1re station spatiale","Le 1er alunissage"],a:1,e:"Lancé par l'URSS, il marque le début de la course à l'espace et avertit que l'URSS peut atteindre le territoire américain."},
+{t:"t1",q:"La NASA est créée en :",o:["1955","1957","1958","1961"],a:2,e:"National Aeronautics and Space Administration, créée le 1er octobre 1958 en réponse à Spoutnik."},
+{t:"t1",q:"Le conflit des îles Senkaku oppose :",o:["Russie et Japon","Chine, Japon et Taïwan","Corée du Nord et du Sud","Inde et Pakistan"],a:1,e:"Conflit en mer de Chine : revendications historiques, ressources (hydrocarbures), violation des ZEE, présence militaire US."},
+{t:"t1",q:"Le TNP (Traité de Non-Prolifération nucléaire) date de :",o:["1957","1962","1970","1982"],a:2,e:"1970, 190 pays signataires. Les 5 puissances nucléaires principales détiennent 95% du stock mondial."},
+{t:"t1",q:"L'ISS est un exemple de :",o:["Unilatéralisme américain","Multilatéralisme spatial","Hégémonie russe","Privatisation de l'espace"],a:1,e:"Symbole post-guerre froide, mais limites : exclusion de la Chine, surreprésentation US (76% financement), vieillissement."},
+{t:"t1",q:"Le 'New Space' désigne :",o:["La nouvelle station spatiale chinoise","La privatisation de l'espace (SpaceX, Blue Origin, Virgin Galactic)","Le programme spatial européen","Les satellites militaires"],a:1,e:"Acteurs privés comme Elon Musk (SpaceX) et Jeff Bezos (Blue Origin) entrent dans la course à l'espace."},
+{t:"t1",q:"La ZEE (Zone Économique Exclusive) s'étend sur :",o:["12 milles (22 km)","24 milles (44 km)","200 milles (370 km)","500 milles (926 km)"],a:2,e:"200 milles marins = 370 km. Droit souverain d'exploration, exploitation et gestion des ressources."},
+{t:"t1",q:"Le 1er satellite français s'appelle :",o:["Véronique","Ariane","Astérix","De Gaulle"],a:2,e:"Satellite Astérix lancé en 1965. La France commence avec la fusée Véronique (1948), puis De Gaulle développe le programme spatial."},
+{t:"t1",q:"La Royal Navy britannique était dominante :",o:["Du XVe au XVIIe s.","Du XVIIe au début du XXe s.","Du XIXe au XXIe s.","Uniquement pendant les guerres napoléoniennes"],a:1,e:"Sea power britannique incontesté pendant plus de 2 siècles, avant le relais pris par les USA au XXe siècle."},
+// T2 - Panorama/Clausewitz
+{t:"t2",q:"Selon Clausewitz, la guerre est :",o:["Un acte de barbarie sans logique","La continuation de la politique par d'autres moyens","Une activité purement militaire","Un phénomène naturel"],a:1,e:"Citation fondamentale de 'De la Guerre' (1832) : la guerre est un outil politique, jamais un but en soi."},
+{t:"t2",q:"La guerre de Sept Ans (1756-1763) illustre le concept de :",o:["Guerre absolue","Guerre réelle","Guerre irrégulière","Guerre totale"],a:1,e:"Guerre entre États, causes géostratégiques, objectifs territoriaux limités, la négociation prime = guerre réelle."},
+{t:"t2",q:"Martin van Creveld (1991) estime que :",o:["Clausewitz a toujours raison","La guerre étatique cesse au profit de guerres civiles et terroristes","La paix est définitivement acquise","La dissuasion nucléaire empêche tout conflit"],a:1,e:"'La Transformation de la guerre' remet en cause le modèle clausewitzien face aux guerres irrégulières."},
+{t:"t2",q:"Al-Qaïda a été fondée en :",o:["1979","1988","2001","1996"],a:1,e:"Fondée en 1988 au Pakistan par Oussama Ben Laden, dans le contexte du retrait soviétique d'Afghanistan."},
+{t:"t2",q:"Quelle est la différence clé entre Al-Qaïda et Daech ?",o:["Al-Qaïda est chiite, Daech sunnite","Al-Qaïda : djihad global dispersé / Daech : califat territorial","Aucune différence","Daech est plus ancien"],a:1,e:"Al-Qaïda multiplie les foyers (ennemi lointain = Occident). Daech conquiert un territoire en Irak/Syrie pour y fonder un califat (2014)."},
+{t:"t2",q:"Qu'est-ce que le 'brouillard de la guerre' (Clausewitz) ?",o:["La fumée des canons","Les incertitudes et frictions qui éloignent du plan prévu","La propagande militaire","Le secret défense"],a:1,e:"Concept clausewitzien : les difficultés imprévues s'accumulent et empêchent la guerre de se dérouler comme planifié."},
+{t:"t2",q:"Les guerres napoléoniennes illustrent le passage vers :",o:["La guerre réelle","La guerre absolue","La guerre irrégulière","La guerre froide"],a:1,e:"Nation en armes, mobilisation totale, objectifs idéologiques, volonté d'anéantissement → modèle de la guerre absolue."},
+{t:"t2",q:"L'opposition Iran/Arabie Saoudite repose sur :",o:["Uniquement le pétrole","Chiisme vs Sunnisme + République vs Monarchie + anti-occidentalisme vs pro-occidentalisme","Un conflit frontalier","Une querelle commerciale"],a:1,e:"6 facteurs : chiite/sunnite, perse/arabe, république/monarchie, anti/pro-occidental, volonté de contrôle régional, liens avec d'autres États."},
+// T2 - Paix
+{t:"t2",q:"Les traités de Westphalie (1648) posent le principe de :",o:["Le droit des peuples à disposer d'eux-mêmes","La souveraineté et l'égalité des États","La sécurité collective","Le droit d'ingérence"],a:1,e:"Fondement de l'ordre international moderne : États souverains, indépendants et égaux en droit."},
+{t:"t2",q:"Qui a proposé les '14 points' et la création de la SDN ?",o:["Roosevelt","Woodrow Wilson","Churchill","Clemenceau"],a:1,e:"Wilson propose en 1919 ses 14 points, dont le dernier mène à la création de la SDN."},
+{t:"t2",q:"Les 5 membres permanents du Conseil de sécurité ONU sont :",o:["USA, Chine, Russie, France, Allemagne","USA, Chine, Russie, France, Royaume-Uni","USA, Chine, Inde, France, Royaume-Uni","USA, Russie, Japon, France, Royaume-Uni"],a:1,e:"Les P5 disposent du droit de veto qui peut bloquer toute résolution du Conseil de sécurité."},
+{t:"t2",q:"Johan Galtung distingue paix négative et paix positive. La négative c'est :",o:["Une paix fondée sur la justice sociale","La simple absence de guerre, souvent imposée par le vainqueur","La paix par les organisations internationales","La paix par la dissuasion nucléaire"],a:1,e:"Ex : traité de Versailles 1919 = paix négative imposée à l'Allemagne, source de ressentiment."},
+{t:"t2",q:"Les 3 méthodes de paix de Galtung sont :",o:["Négociation, médiation, arbitrage","Peacekeeping, Peacemaking, Peacebuilding","Diplomatie, économie, militaire","Prévention, intervention, reconstruction"],a:1,e:"Peacekeeping (interposition), Peacemaking (résoudre les causes), Peacebuilding (construire durablement)."},
+// T2 - Moyen-Orient
+{t:"t2",q:"Le pacte du Quincy (1945) lie :",o:["France et Algérie","USA et Arabie Saoudite","R-U et Irak","URSS et Égypte"],a:1,e:"USA garantissent la sécurité de l'Arabie Saoudite en échange de l'accès aux ressources pétrolières."},
+{t:"t2",q:"La 'Nakba' désigne :",o:["La guerre du Kippour","La création d'Israël et l'exode palestinien (1948)","La crise de Suez","La révolution iranienne"],a:1,e:"Terme arabe signifiant 'catastrophe'. 14 mai 1948 : création d'Israël, guerre immédiate, exode des Palestiniens."},
+{t:"t2",q:"La guerre des Six Jours (1967) entraîne :",o:["La création de l'OLP","L'occupation par Israël du Sinaï, Gaza, Cisjordanie et Golan","La paix Égypte-Israël","La chute du Shah d'Iran"],a:1,e:"Victoire éclair d'Israël en 6 jours. L'ONU adopte la résolution 242 demandant le retrait."},
+{t:"t2",q:"La crise de Suez (1956) marque :",o:["La fin de la domination coloniale européenne au M-O","Le début de la guerre froide","La création d'Israël","La victoire de Nasser contre Israël"],a:0,e:"Nasser nationalise le canal. France et R-U interviennent mais doivent renoncer sous pression USA/URSS = fin de l'ère coloniale au M-O."},
+{t:"t2",q:"Le Moyen-Orient détient quelle part des réserves mondiales de pétrole ?",o:["30%","45%","60%","80%"],a:2,e:"60% des réserves mondiales de pétrole et 40% du gaz naturel, ce qui en fait un enjeu géostratégique majeur."},
+// T3 - Histoire et mémoires
+{t:"t3",q:"Selon Paul Ricoeur, quel lien entre histoire et mémoire ?",o:["Elles s'opposent totalement","Il n'y a pas d'histoire sans mémoire","La mémoire remplace l'histoire","L'histoire annule la mémoire"],a:1,e:"Ricoeur les considère comme indissociables et complémentaires."},
+{t:"t3",q:"La loi Gayssot (1990) interdit :",o:["L'enseignement de la Shoah","Le négationnisme (contestation des crimes contre l'humanité)","Les commémorations","La recherche sur Vichy"],a:1,e:"1re loi mémorielle française. Pénalise la contestation de l'existence des crimes contre l'humanité."},
+{t:"t3",q:"Chirac en 1995 reconnaît :",o:["La torture en Algérie","La responsabilité de la France dans la déportation des juifs (Vel d'Hiv)","Le génocide arménien","Le génocide rwandais"],a:1,e:"Discours historique reconnaissant la responsabilité de l'État français dans la rafle du Vel d'Hiv (1942)."},
+{t:"t3",q:"Le 'résistancialisme' (Henry Rousso) désigne :",o:["La résistance en Algérie","Le mythe que tous les Français auraient résisté pendant la 2GM","Un mouvement artistique","La résistance gaulliste"],a:1,e:"Mythe porté par les gaullistes. Robert Paxton brise ce mythe avec 'La France de Vichy' (1972)."},
+{t:"t3",q:"Qui a forgé le terme 'génocide' en 1944 ?",o:["Hannah Arendt","Pierre Truche","Raphaël Lemkin","Robert Paxton"],a:2,e:"Juriste polonais. Du grec 'genos' (race) + latin 'caedere' (tuer). ONU universalise le concept en 1948."},
+{t:"t3",q:"Le procès de Nuremberg (1945-46) est le 1er à :",o:["Juger un chef d'État","Reconnaître les crimes contre l'humanité dans le droit international","Utiliser la peine de mort","Être filmé"],a:1,e:"Crée la notion juridique de crime contre l'humanité et le principe de responsabilité pénale individuelle."},
+{t:"t3",q:"Le génocide du Rwanda (1994) a causé environ :",o:["100 000 morts","500 000 morts","800 000 à 1 million de morts","2 millions de morts"],a:2,e:"En ~100 jours, 75% des Tutsis massacrés. TPIR créé nov. 1994, puis tribunaux Gacaca (1,9M cas)."},
+{t:"t3",q:"Les tribunaux Gacaca au Rwanda sont :",o:["Des tribunaux militaires internationaux","Des juridictions communautaires locales","Des cours d'appel de la CPI","Des tribunaux religieux"],a:1,e:"Justice locale impliquant les communautés : 1 958 714 cas traités, ~86% déclarés coupables."},
+{t:"t3",q:"La CPI a été créée par :",o:["Le traité de Versailles","Les accords de Genève","Le Statut de Rome (1998)","Le traité de Westphalie"],a:2,e:"Siège à La Haye. 123 pays membres MAIS pas USA, Russie, Chine. Bilan mitigé : 8 condamnations en 20 ans."},
+// T3 - Algérie
+{t:"t3",q:"La guerre d'Algérie débute le :",o:["8 mai 1945","1er novembre 1954","13 mai 1958","18 mars 1962"],a:1,e:"'Toussaint rouge' : série d'attentats du FLN dans plusieurs villes d'Algérie."},
+{t:"t3",q:"Les accords d'Évian (18 mars 1962) mettent fin à :",o:["La guerre d'Indochine","La guerre d'Algérie","La guerre froide","La crise de Suez"],a:1,e:"Fin de 8 ans de guerre. Indépendance officielle le 5 juillet 1962. ~800 000 pieds-noirs rapatriés."},
+{t:"t3",q:"L'OAS est :",o:["Un mouvement algérien indépendantiste","Organisation Armée Secrète (pieds-noirs + militaires anti-indépendance)","L'Organisation des États Arabes","Un mouvement pacifiste"],a:1,e:"Créée février 1961, mène des actions terroristes à Paris et en Algérie contre l'indépendance."},
+{t:"t3",q:"Les harkis sont :",o:["Des soldats du FLN","Des Algériens engagés aux côtés des Français","Des pieds-noirs","Des diplomates"],a:1,e:"~40 000 harkis rapatriés en France dans des conditions dramatiques. Persécutés en Algérie, abandonnés par la France."},
+{t:"t3",q:"La France reconnaît l'état de guerre en Algérie (et non plus 'événements') en :",o:["1962","1990","1999","2012"],a:2,e:"Loi de 1999. Avant, l'État parlait d''événements' ou d''opérations de pacification' pour occulter la guerre."},
+// T5 - Environnement
+{t:"t5",q:"Le concept d'Anthropocène a été forgé par :",o:["Claude Lévi-Strauss","Emmanuel Le Roy Ladurie","Paul Crutzen (2000)","Lynn White"],a:2,e:"Prix Nobel de chimie. Nouvelle ère géologique où l'homme = principal facteur de transformation de la planète."},
+{t:"t5",q:"Le rapport Brundtland (1987) définit :",o:["L'empreinte écologique","L'Anthropocène","Le développement durable","La biocapacité"],a:2,e:"'Répondre aux besoins des générations présentes sans compromettre ceux des générations futures.'"},
+{t:"t5",q:"John Muir défend la PRÉSERVATION, c'est-à-dire :",o:["Exploiter la nature raisonnablement","Protéger la nature SANS l'homme","Créer des parcs d'attractions","Industrialiser les forêts"],a:1,e:"Muir fonde le Sierra Club (1892). Préservation = nature protégée pour elle-même, sans intervention humaine."},
+{t:"t5",q:"Gifford Pinchot défend la CONSERVATION, c'est-à-dire :",o:["Interdire toute exploitation","Usage raisonné de la nature POUR l'homme","Détruire les forêts","Privatiser les parcs"],a:1,e:"Formé à Nancy. Usage raisonné = 1re énonciation du développement durable. Protéger pour les générations futures."},
+{t:"t5",q:"L'empreinte écologique mondiale moyenne est de :",o:["1,63 ha/hab","2,75 ha/hab","4,5 ha/hab","6,6 ha/hab"],a:1,e:"2,75 ha/hab vs biocapacité de 1,63 ha/hab = humanité vit à crédit. 6,6 pour un Nord-Américain, 2,7 pour un Africain."},
+{t:"t5",q:"Lynn White (1967) attribue la crise écologique à :",o:["La révolution industrielle","Le capitalisme","La tradition judéo-chrétienne (Genèse)","Le colonialisme"],a:2,e:"La Genèse place l'homme comme 'maître' de la nature, désacralisant celle-ci et justifiant son exploitation."},
+{t:"t5",q:"L'ordonnance de Colbert (1669) concerne :",o:["La construction navale","La gestion forestière étatique (1er code forestier)","Le commerce colonial","La fiscalité royale"],a:1,e:"Gestion rationnelle des forêts pour les besoins de la Marine royale. Crée des conflits avec les paysans."},
+// T5 - Changement climatique
+{t:"t5",q:"Le Petit Âge Glaciaire couvre approximativement :",o:["900-1300","1300-1500","XIVe - mi-XIXe siècle","1900-1950"],a:2,e:"Refroidissement en Europe. Glaciers avancent (Chamonix), famines, émeutes. Vendanges tardives = indicateur."},
+{t:"t5",q:"La dendrochronologie étudie :",o:["Les fossiles marins","Les anneaux de croissance des arbres","Les carottes glaciaires","Les dates de vendanges"],a:1,e:"Anneaux épais = bonne année (climat favorable). Méthode clé pour reconstituer les climats passés."},
+{t:"t5",q:"Le réchauffement climatique actuel est de combien depuis 1880 ?",o:["+0,5°C","+1°C","+2°C","+3°C"],a:1,e:"+1°C entre 1880 et 2017, accéléré depuis 1970 (+0,5°C depuis). Global, rapide et d'origine humaine."},
+{t:"t5",q:"La principale source d'émissions de GES est :",o:["Les transports (35%)","La production d'énergie (35%)","L'agriculture (35%)","L'industrie (35%)"],a:1,e:"Énergie 35%, industrie 18%, transports 14%, agriculture 14%, déforestation 10%, bâtiments 6%."},
+{t:"t5",q:"Le GIEC a été créé en :",o:["1972","1988","1992","1997"],a:1,e:"Groupe d'experts intergouvernemental sur l'évolution du climat. Créé par le PNUE + OMM. Produit des rapports de référence."},
+{t:"t5",q:"Le protocole de Kyoto (1997) est le 1er traité :",o:["International sur le climat","Contraignant imposant une réduction des GES","Sur la biodiversité","Sur la couche d'ozone"],a:1,e:"Objectif : -5,2% d'émissions (2008-2012 vs 1990). Entré en vigueur en 2005. USA refusent."},
+{t:"t5",q:"L'Accord de Paris (COP21, 2015) vise à limiter le réchauffement à :",o:["+1°C","+1,5°C à +2°C","+3°C","+4°C"],a:1,e:"Efforts différenciés selon les capacités. 100 milliards $/an pour pays en développement. Trump se retire en 2017, Biden réintègre."},
+{t:"t5",q:"Selon la revue Nature (2019), le climat a influencé quel % des risques de conflits ?",o:["1%","3 à 20%","30%","50%"],a:1,e:"Avec +4°C ce risque serait multiplié par 5. La sécheresse en Syrie (2006-2011) a contribué au déclenchement de la guerre civile."},
+// T5 - USA
+{t:"t5",q:"Yellowstone (1872) est :",o:["Le 1er parc naturel français","Le 1er parc national au monde","Le plus grand parc américain","Un volcan éteint"],a:1,e:"Modèle de sanctuarisation de la nature. Theodore Roosevelt en fait une cause nationale au début du XXe siècle."},
+{t:"t5",q:"Le 'Dust Bowl' des années 1930 aux USA est causé par :",o:["Un tremblement de terre","L'agriculture intensive provoquant l'érosion des sols","Une inondation","La déforestation amazonienne"],a:1,e:"Tempêtes de poussière catastrophiques dans les Grandes Plaines, résultat de l'exploitation agricole intensive."},
+{t:"t5",q:"Trump a retiré les USA de l'Accord de Paris en :",o:["2015","2016","2017","2019"],a:2,e:"Climatosceptique assumé, il qualifie le changement climatique de 'concept créé par les Chinois'. Biden réintègre en 2022."},
+{t:"t5",q:"Le 'transcendantalisme' (Emerson, Thoreau) est un mouvement qui :",o:["Promeut l'industrialisation","Exalte la nature comme oeuvre divine","Nie l'existence de Dieu","Défend l'exploitation des ressources"],a:1,e:"Mouvement littéraire et philosophique américain du XIXe s. La nature sauvage est sacrée et fait partie de l'identité américaine."},
+{t:"t5",q:"La thèse de la 'Frontier' de Frederick Turner affirme que :",o:["Les USA doivent se replier sur eux-mêmes","La nature sauvage a forgé l'identité américaine","La technologie remplacera la nature","L'Europe est supérieure aux USA"],a:1,e:"'La nature sauvage a dompté le colon' — la wilderness a forgé l'esprit de liberté, courage et persévérance américain."},
+// T5 - Chine
+{t:"t5",q:"La 'ligne des 9 traits' est :",o:["La frontière terrestre de la Chine","La revendication chinoise sur la mer de Chine méridionale","Un traité international","La route de la soie maritime"],a:1,e:"La Chine revendique quasi toute la mer de Chine du Sud, traversant les ZEE de nombreux pays voisins."},
+{t:"t5",q:"La Chine, exclue de l'ISS, a répondu en :",o:["Abandonnant le spatial","Construisant sa propre station spatiale permanente (2022)","Rejoignant le programme russe","Créant une base lunaire"],a:1,e:"Station Tiangong opérationnelle depuis 2022. Objectif : 1re puissance spatiale d'ici 2045."},
+{t:"t5",q:"La nouvelle route de la soie crée :",o:["Uniquement du commerce","Des dépendances économiques (piège de la dette)","La paix mondiale","L'égalité entre les nations"],a:1,e:"Ports, routes, aéroports financés par la Chine. Pays rendus dépendants (Sri Lanka, Djibouti). 80% du commerce mondial transite par ces routes."},
+{t:"t5",q:"La marine chinoise est :",o:["La 3e du monde","La 2e du monde","La 1re du monde (285 000 marins)","Inexistante"],a:2,e:"285 000 marins chinois vs 200 000 américains. Poldérisation : îles artificielles = bases militaires permanentes."},
+// T1 - Axe 1 : Conquête, puissance, rivalité
+{t:"t1",q:"La plus ancienne bataille navale connue est :",o:["La bataille de Salamine","La bataille du Delta du Nil (~1180 av. JC)","La bataille de Trafalgar","La bataille de Lépante"],a:1,e:"Empire égyptien de Ramsès III. La mer est un théâtre de rivalité depuis l'Antiquité."},
+{t:"t1",q:"Les 3 types de guerre navale sont :",o:["Offensive, défensive, mixte","Guerre d'escadre, guerre de course, guerre contre les terres","Sous-marine, aérienne, terrestre","Blocus, invasion, bombardement"],a:1,e:"Escadre (affronter la flotte), course (attaquer le commerce), contre les terres (bombardement depuis navires)."},
+{t:"t1",q:"Le USS Nautilus (1954) est :",o:["Le 1er porte-avions","Le 1er sous-marin nucléaire","Le 1er navire à vapeur","Le 1er cuirassé"],a:1,e:"1er sous-marin nucléaire américain. L'URSS riposte avec la classe November. Début de la dissuasion sous-marine."},
+{t:"t1",q:"Gagarine est un :",o:["Astronaute","Cosmonaute","Spationaute","Taïkonaute"],a:1,e:"Cosmonaute (terme russe, du grec cosmos = univers). Astronaute = USA, spationaute = France, taïkonaute = Chine."},
+{t:"t1",q:"L'Initiative de Défense Stratégique (1980, Reagan) est surnommée :",o:["La guerre des étoiles","Le bouclier de fer","La forteresse spatiale","Le mur de l'espace"],a:0,e:"Projet de bouclier anti-missile spatial. Marque la militarisation de l'espace pendant la guerre froide."},
+// T1 - Axe 2 : Coopérations et tensions
+{t:"t1",q:"L'ISS est financée à 76% par :",o:["La Russie","L'Union européenne","Les États-Unis","La Chine"],a:2,e:"Surreprésentation américaine contestée. La Chine est exclue de l'ISS et construit sa propre station."},
+{t:"t1",q:"Le Space Act (2015, USA) permet :",o:["La coopération internationale","Aux entreprises privées d'exploiter les ressources spatiales","L'interdiction des armes dans l'espace","La création de l'ISS"],a:1,e:"Contradictoire avec le Traité de Washington (1967) qui dit que l'espace n'appartient à personne."},
+{t:"t1",q:"La déclaration 'We are still in' après le retrait de Trump de l'Accord de Paris a été portée par :",o:["Barack Obama","Michael Bloomberg","Elon Musk","Al Gore"],a:1,e:"1 219 signataires, 125 villes, 9 États fédérés, 902 entreprises. Coalition de plus de 3 800 membres."},
+// T3 - Axe conclusif
+{t:"t3",q:"Fritz Fischer (1961) est un historien ALLEMAND qui montre que :",o:["L'Allemagne est innocente","Le IIe Reich est responsable de la 1re guerre mondiale","La France a provoqué la guerre","Les Balkans sont seuls responsables"],a:1,e:"Thèse scandale en Allemagne. Montre la nécessité d'assumer l'héritage nazi. Débat identitaire et moral."},
+{t:"t3",q:"Le geste symbolique de Willy Brandt à Varsovie (1970) est :",o:["Un discours sur la paix","Un agenouillement devant le mémorial du ghetto","Un traité de paix","Une poignée de main"],a:1,e:"Le chancelier allemand s'agenouille → rapprochement entre l'Allemagne et la Pologne. Geste mémoriel majeur."},
+{t:"t3",q:"En temps de guerre, l'historien est confronté à :",o:["Un excès de sources","Le manque de recul, le secret d'État et la propagande","Une collaboration parfaite avec le pouvoir","Des archives ouvertes"],a:1,e:"Henri Alleg, journaliste opposé à la guerre d'Algérie, est arrêté et torturé. Son livre La Question (1958) est interdit."},
+{t:"t3",q:"L'expression 'les vainqueurs écrivent l'histoire' s'illustre par :",o:["Le traité de Versailles imposant la responsabilité allemande","Les accords d'Évian","La création de l'ONU","Le rapport Brundtland"],a:0,e:"Art. 231 : responsabilité 'pleine et entière' de l'Allemagne. 132 milliards de marks-or de réparations. Vu comme un Diktat."},
+{t:"t3",q:"Kohl et Mitterrand main dans la main à Verdun (1984) illustre :",o:["La concurrence des mémoires","La mémoire des conflits comme facteur de paix et de rapprochement","Le négationnisme","L'instrumentalisation politique"],a:1,e:"Après la construction européenne (CECA 1951, CEE 1957), les gestes mémoriels contribuent à la réconciliation franco-allemande."},
+];
+
+// Flashcards
+const FC=[
+{t:"t1",f:"Convention de Montego Bay (1982)",b:"Droit de la mer : eaux territoriales (12 milles/22km), zone contiguë (24 milles), ZEE (200 milles/370km), haute mer (biens communs, n'appartient à personne)."},
+{t:"t1",f:"Traité de Washington (1967) — 5 principes",b:"1. L'espace n'appartient à personne\n2. Exploration libre pour tous\n3. Coopération entre États\n4. Fins pacifiques uniquement\n5. Responsabilité des États pour leurs activités"},
+{t:"t1",f:"Course à l'espace — chronologie",b:"1957 : Spoutnik (URSS, 1er satellite)\n1958 : NASA créée\n1961 : Gagarine (1er homme dans l'espace)\n1969 : Apollo 11 (1er homme sur la Lune)\n1998 : ISS"},
+{t:"t1",f:"France et l'espace",b:"1948 : fusée Véronique\n1965 : satellite Astérix (5e pays au monde)\nDe Gaulle développe le programme\nPompidou → coopération européenne → ESA"},
+{t:"t1",f:"Îles Senkaku — conflit",b:"Japon/Chine/Taïwan en mer de Chine.\n1895 : guerre sino-japonaise → Japon\n1945 : USA prennent le contrôle\n1971 : restitution au Japon → conflit latent\nCauses : revendications historiques, ZEE, hydrocarbures, bases US"},
+{t:"t1",f:"Dissuasion nucléaire",b:"TNP (1970) : 190 pays. ~12 000 armes, 27% déployées.\n5 puissances : USA, Russie, R-U, France, Chine (95% du stock).\nSNLE : sous-marin nucléaire lanceur d'engins. Arme de non-emploi."},
+{t:"t1",f:"ISS — multilatéralisme et limites",b:"Habitable depuis 2001. Symbole post-guerre froide.\nMais : USA = 76% financement, Chine exclue, vieillissante (désorbitage 2031).\nThomas Pesquet mis en avant par la France."},
+{t:"t2",f:"Clausewitz : guerre absolue vs réelle",b:"Absolue = concept théorique, anéantir totalement (ex : 2GM)\nRéelle = proportionnée, s'arrête quand objectif atteint (ex : guerre de Sept Ans)\nBrouillard de la guerre = incertitudes imprévues"},
+{t:"t2",f:"Van Creveld vs Battistella",b:"Van Creveld (1991) : fin de la guerre étatique → guerres civiles, terroristes, mafieuses.\nBattistella le critique : les motivations ethniques/religieuses cachent des stratégies 'éminemment politiques'."},
+{t:"t2",f:"Al-Qaïda vs Daech — comparaison",b:"Al-Qaïda (1988, Ben Laden) : djihad global, ennemi lointain (Occident), réseau dispersé, recrutement sérieux.\nDaech (2014, Baghdadi) : califat territorial Irak/Syrie, ennemi proche (chiites), réseaux sociaux, contrôle de territoire."},
+{t:"t2",f:"Iran vs Arabie Saoudite — 6 oppositions",b:"1. Chiite vs Sunnite\n2. Perse vs Arabe\n3. République vs Monarchie\n4. Anti-occidental vs Pro-occidental\n5. Contrôle régional\n6. Liens avec d'autres États"},
+{t:"t2",f:"Westphalie (1648)",b:"Fin guerre de 30 ans. Principes : souveraineté des États, égalité, multilatéralisme. 5 ans de négo, 140 États, le pape médiateur. Base de l'ordre international moderne."},
+{t:"t2",f:"Galtung : paix et méthodes",b:"Paix négative = absence de guerre (imposée, ex : Versailles)\nPaix positive = justice sociale + coopération\n3 méthodes : Peacekeeping / Peacemaking / Peacebuilding"},
+{t:"t2",f:"ONU — structure essentielle",b:"Assemblée générale : tous les États, égalité\nConseil de sécurité : 15 membres, 5 permanents (USA, Chine, Russie, France, R-U) avec droit de veto\nLimite : le veto bloque les crises majeures"},
+{t:"t2",f:"Moyen-Orient — 5 facteurs de conflits",b:"1. Ressources : 60% pétrole mondial, 40% gaz\n2. Diversité : Arabes, Perses, Juifs, Kurdes\n3. Religions : 3 monothéismes, chiites/sunnites\n4. Grandes puissances : USA, Russie\n5. Eau : Tigre, Euphrate, Nil"},
+{t:"t2",f:"Conflit israélo-palestinien — dates clés",b:"1948 : Israël créé + Nakba\n1967 : guerre des 6 jours (occupation)\n1973 : Kippour\n1978 : Camp David (paix Égypte-Israël)\n1993 : Oslo\n2003 : Irak sans mandat ONU"},
+{t:"t3",f:"Histoire vs Mémoire",b:"Histoire = scientifique, objective, critique, sources variées\nMémoire = subjective, émotionnelle, sélective\nRicoeur : indissociables et complémentaires"},
+{t:"t3",f:"Lois mémorielles françaises",b:"1990 : Gayssot (négationnisme interdit)\n2001 : Taubira (esclavage = crime contre l'humanité)\n1995 : Chirac reconnaît Vel d'Hiv\n2016 : Hollande reconnaît responsabilité envers Tsiganes"},
+{t:"t3",f:"Nuremberg (1945-46)",b:"1er tribunal international. Crime contre l'humanité reconnu.\n18 condamnés à mort, 7 prison, 3 acquittés.\nPrincipe de responsabilité pénale individuelle."},
+{t:"t3",f:"Rwanda 1994 + Gacaca",b:"Tutsis vs Hutus. 6 avril : assassinat Habyarimana.\n100 jours : ~1M morts, 75% Tutsis massacrés.\nTPIR : 93 jugés. Gacaca : 1,9M cas, 86% coupables.\nPour : réconciliation. Contre : absence d'avocats, amnistie déguisée."},
+{t:"t3",f:"CPI — bilan mitigé",b:"1998 (Statut de Rome), La Haye. 123 pays.\nPAS membres : USA, Russie, Chine → veto bloque.\n8 condamnations en 20 ans. Accusée de cibler l'Afrique."},
+{t:"t3",f:"Guerre d'Algérie — chronologie",b:"1830 : conquête. 1945 : Sétif.\n1954 : Toussaint rouge (FLN).\n1957 : bataille d'Alger (torture).\n1958 : De Gaulle au pouvoir.\n1961 : OAS + putsch.\n1962 : Évian → indépendance 5 juil."},
+{t:"t3",f:"Mémoires de la guerre d'Algérie",b:"FLN : victoire, peuple uni (mythe)\nHarkis : trahis, abandonnés par la France\nPieds-noirs : nostalgérie, 'la valise ou le cercueil'\nÉtat français : 'événements' jusqu'en 1999"},
+{t:"t3",f:"Mémoire de la Shoah — construction",b:"1945-46 : Nuremberg. 1961 : procès Eichmann (tournant).\n1972 : Paxton brise le résistancialisme.\n1990 : loi Gayssot. 1995 : Chirac reconnaît.\nMémoriaux : Yad Vashem, Auschwitz."},
+{t:"t5",f:"Anthropocène (Crutzen, 2000)",b:"Nouvelle ère géologique : l'homme = principal facteur de transformation.\nDébat sur la date : néolithique ? Rév. industrielle ? 1945 ?\nAlternatifs : Capitalocène (Moore), Occidentalocène (Bonneuil), Thanatocène."},
+{t:"t5",f:"3 ruptures dans l'exploitation des milieux",b:"1. Rév. néolithique (~10 000 av. JC) : agriculture + sédentarisation\n2. Rév. industrielle (fin XVIIIe) : fossiles, urbanisation, pollution\n3. Anthropocène (XXe) : 'grande accélération', GES, extinction"},
+{t:"t5",f:"Préservation (Muir) vs Conservation (Pinchot)",b:"Muir = nature SANS l'homme (Sierra Club 1892, Yellowstone)\nPinchot = usage raisonné POUR l'homme (formé à Nancy)\n= 1re idée de développement durable"},
+{t:"t5",f:"Empreinte écologique vs Biocapacité",b:"Empreinte : 2,75 ha/hab (6,6 USA, 2,7 Afrique)\nBiocapacité : 1,63 ha/hab\nEmpreinte > biocapacité = jour du dépassement\n4 scénarios : durabilisme, décroissance, effondrement, chaos"},
+{t:"t5",f:"Changement climatique — causes",b:"GES : énergie 35%, industrie 18%, transports 14%, agriculture 14%, déforestation 10%, bâtiments 6%.\n+1°C depuis 1880. Global, rapide, d'origine humaine."},
+{t:"t5",f:"Gouvernance climatique — frise",b:"1972 : Stockholm + PNUE. 1988 : GIEC.\n1992 : Rio (CCNUCC). 1997 : Kyoto (-5,2% GES).\n2015 : COP21 Paris (+2°C max).\n2017 : Trump se retire. 2022 : Biden réintègre."},
+{t:"t5",f:"USA et environnement — paradoxe",b:"1er parc national (Yellowstone 1872) + 300 lois environnementales\nMAIS 2e émetteur mondial GES + climatoscepticisme fort\nTrump : lobbys charbon/pétrole, retire Accord de Paris\nContre-pouvoirs : Californie, Chicago, Al Gore"},
+{t:"t5",f:"Chine : mers et espace",b:"Marine 1re mondiale (285 000). Ligne 9 traits → poldérisation.\nStation spatiale 2022 (exclue de l'ISS). Objectif 2045.\nRoute de la soie → piège de la dette (Sri Lanka, Djibouti).\n80% commerce mondial passe par ces routes."},
+// T1 Axe 1 - Conquête et puissance
+{t:"t1",f:"Sea power et guerre navale",b:"Royal Navy dominante XVIIe-XXe s.\n3 guerres navales : escadre (affronter la flotte), course (attaquer le commerce), contre les terres (bombardement).\nAprès 1945 : sous-marins, porte-avions, dissuasion nucléaire."},
+{t:"t1",f:"Course à l'espace — enjeux",b:"Guerre froide = compétition scientifique ET idéologique.\nSpoutnik (1957) humilie les USA → NASA (1958) → Gagarine (1961) → Apollo 11 (1969).\nConquête spatiale = soft power (prestige, propagande).\nNoms : cosmonaute (URSS), astronaute (USA), spationaute (FR), taïkonaute (Chine)."},
+{t:"t1",f:"Dissuasion nucléaire — détails",b:"TNP (1970) : 190 pays. ~12 000 armes, 27% déployées.\nSNLE : sous-marin lanceur d'engins, 437 déployés.\nUSS Nautilus (1954) : 1er sous-marin nucléaire.\nUSS George Washington (1960) : 1er SNLE (indétectable 2 mois).\nBudget dissuasion France : 31,6 Md€."},
+// T1 Axe 2 - Coopérations
+{t:"t1",f:"Formes de coopération maritime/spatiale",b:"Régionale : ASEAN, UE\nBilatérale : Liban-Chypre (gaz/pétrole)\nÉtatique : conférences, conventions (pêche)\nPaix/sécurité : OTAN, SALT, ONU, CIJ\nScientifique : NASA, cartes bathymétriques, climat"},
+{t:"t1",f:"New Space — privatisation",b:"Space Act (2015) : entreprises privées exploitent l'espace (contradictoire avec traité Washington).\nSpaceX (Musk) : Starlink, Mars.\nBlue Origin (Bezos) : module lunaire.\nVirgin Galactic : tourisme spatial.\nPlus de ressources que certains États → concurrence."},
+// T3 Axe conclusif
+{t:"t3",f:"Axe conclusif : histoire partiale en temps de guerre",b:"Historien manque de recul, sources inaccessibles (secret d'État).\nPropagande : chaque camp rejette la faute.\nAlleg, La Question (1958) : témoignage torture, interdit.\nVainqueurs écrivent l'histoire (Versailles, Staline efface Trotski).\nMémoires conflictuelles prolongent le conflit."},
+{t:"t3",f:"Apaisement des mémoires",b:"Fritz Fischer (1961) : historien ALLEMAND montre responsabilité IIe Reich → scandale.\nRapprochement franco-allemand : CECA 1951, De Gaulle-Adenauer 1962, Kohl-Mitterrand Verdun 1984.\nWilly Brandt agenouillement Varsovie 1970.\nMais : Algérie toujours tendue, génocide arménien non reconnu par Turquie."},
+];
+
+// Fiches data
+const FICHES=[
+{t:"t1",title:"Thème 1 — De nouveaux espaces de conquête",sections:[
+{h:"Définitions",content:"<b>ZEE</b> : 370 km, droit souverain. <b>Eaux territoriales</b> : 22 km. <b>Haute mer</b> : biens communs.<br><b>Montego Bay</b> (1982) : droit de la mer. <b>Traité Washington</b> (1967) : 5 principes de l'espace."},
+{h:"Conquête des océans",content:"Préhistoire → Moyen Âge (cartographie) → XVIe s. (Européens) → 1872 HMS Challenger → 1960 fosse des Mariannes (Walsh/Picard).<br><b>Royal Navy</b> dominante XVIIe-XXe. <b>Sea power</b> = imposer sa puissance par la mer."},
+{h:"Conquête spatiale",content:"1957 <b>Spoutnik</b> → 1958 <b>NASA</b> → 1961 <b>Gagarine</b> → 1969 <b>Apollo 11</b>.<br>France : Véronique 1948, Astérix 1965, ESA. Chine : CNSA 1993, station 2022.<br><b>New Space</b> : SpaceX (Musk), Blue Origin (Bezos)."},
+{h:"Dissuasion nucléaire",content:"<b>TNP</b> (1970) : 190 pays. ~12 000 armes, 5 puissances = 95% du stock.<br><b>SNLE</b> : sous-marin nucléaire lanceur d'engins. Arme de non-emploi.<br>Porte-avions x4 : base d'acier mobile."},
+{h:"ISS et coopérations",content:"ISS : multilatéralisme post-guerre froide. <b>Limites</b> : Chine exclue, US = 76% financement, vieillissante (2031).<br>Coopérations : ASEAN, UE, bilatérales (Liban-Chypre), OTAN, NASA."},
+{h:"Îles Senkaku",content:"Conflit Japon-Chine-Taïwan. 1895 → 1945 (USA) → 1971 (Japon). <b>Causes</b> : revendications historiques, ZEE, hydrocarbures, bases US, rivalités régionales."},
+]},
+{t:"t2",title:"Thème 2 — Panorama des conflits + Clausewitz",sections:[
+{h:"Définitions",content:"<b>Conflit</b> : opposition entre acteurs (du désaccord à la violence).<br><b>Conflictualité</b> : échelle entre paix parfaite et guerre totale.<br><b>Guerre</b> : conflit armé. <b>Paix</b> : absence de conflit."},
+{h:"Clausewitz",content:"Guerre = <b>'continuation de la politique par d'autres moyens'</b>.<br><b>Guerre absolue</b> : anéantir l'ennemi (2GM). <b>Guerre réelle</b> : proportionnée (Sept Ans).<br><b>Brouillard</b> : incertitudes imprévues."},
+{h:"Van Creveld vs Battistella",content:"Van Creveld (1991) : fin guerre étatique → guerres civiles/terroristes.<br>Battistella : les motivations religieuses cachent des stratégies politiques."},
+{h:"Guerres irrégulières",content:"Acteurs non-étatiques, pas de ligne de front, pas de déclaration.<br><b>Al-Qaïda</b> (1988) : djihad global, dispersé. <b>Daech</b> (2014) : califat territorial, réseaux sociaux.<br><b>Terrorisme</b> : violence à but politique visant les civils."},
+{h:"Iran vs Arabie Saoudite",content:"6 oppositions : Chiite/Sunnite, Perse/Arabe, République/Monarchie, Anti/Pro-occidental, contrôle régional, liens États."},
+{h:"Boniface — menaces actuelles",content:"Guerres intraétatiques > interétatiques. Chine = menace montante. Corée du Nord = dissuasion pas attaque. Fin califat ≠ fin terrorisme. 2 menaces : Chine-USA + guerres intérieures. Cyberguerre : Chine, USA, Russie."},
+]},
+{t:"t2",title:"Thème 2 — Construction de la paix",sections:[
+{h:"Westphalie → ONU",content:"<b>1648</b> : Westphalie = souveraineté des États. <b>1919</b> : SDN (Wilson). <b>1928</b> : Briand-Kellogg.<br><b>1945</b> : ONU. Assemblée générale + Conseil de sécurité (5 permanents + veto)."},
+{h:"Galtung",content:"<b>Paix négative</b> : absence de guerre (imposée). <b>Paix positive</b> : justice + coopération.<br>3 méthodes : <b>Peacekeeping</b> (interposition), <b>Peacemaking</b> (causes), <b>Peacebuilding</b> (durable)."},
+]},
+{t:"t2",title:"Thème 2 — Moyen-Orient",sections:[
+{h:"5 facteurs de conflits",content:"1. <b>Ressources</b> : 60% pétrole, 40% gaz. 2. <b>Diversité</b> : Arabes, Perses, Juifs, Kurdes. 3. <b>Religions</b> : chiites/sunnites. 4. <b>Grandes puissances</b>. 5. <b>Eau</b>."},
+{h:"Chronologie",content:"<b>1945</b> Quincy (USA-AS) → <b>1948</b> Israël/Nakba → <b>1956</b> Suez → <b>1967</b> 6 Jours → <b>1973</b> Kippour → <b>1978</b> Camp David → <b>1979</b> Rév. Iran → <b>1991</b> Golfe 1 → <b>2003</b> Golfe 2"},
+]},
+{t:"t3",title:"Thème 3 — Histoire et Mémoires",sections:[
+{h:"Histoire vs Mémoire",content:"<b>Histoire</b> : scientifique, objective, critique. <b>Mémoire</b> : subjective, émotionnelle, sélective.<br><b>Ricoeur</b> : indissociables. <b>Rousso</b> : résistancialisme. <b>Paxton</b> : brise le mythe (1972)."},
+{h:"Lois mémorielles",content:"<b>Gayssot 1990</b> : négationnisme interdit. <b>Taubira 2001</b> : esclavage = crime. <b>Chirac 1995</b> : Vel d'Hiv. <b>Hollande 2016</b> : Tsiganes."},
+{h:"Justice internationale",content:"<b>Nuremberg</b> (1945) : 1er tribunal, crime contre l'humanité. <b>Lemkin</b> (1944) : terme génocide.<br><b>TPIY</b> (1993) : ex-Yougoslavie, 161 personnes. <b>TPIR</b> (1994) : Rwanda, 93 jugés. <b>Gacaca</b> : 1,9M cas.<br><b>CPI</b> (1998) : La Haye, 123 pays, SANS USA/Russie/Chine. 8 condamnations en 20 ans."},
+]},
+{t:"t3",title:"Thème 3 — Guerre d'Algérie",sections:[
+{h:"La guerre (1954-1962)",content:"<b>1830</b> : conquête. <b>1945</b> : Sétif. <b>1er nov 1954</b> : Toussaint rouge (FLN).<br><b>1957</b> : torture. <b>1958</b> : De Gaulle. <b>1961</b> : OAS + putsch.<br><b>18 mars 1962</b> : Évian. <b>5 juil 1962</b> : indépendance. 800K pieds-noirs rapatriés."},
+{h:"Mémoires multiples",content:"<b>FLN</b> : victoire, peuple uni. <b>Harkis</b> : trahis, abandonnés. <b>Pieds-noirs</b> : nostalgérie.<br><b>État français</b> : 'événements' → 1999 reconnaît la guerre. 2018 Macron : pardon (Audin/torture)."},
+]},
+{t:"t3",title:"Thème 3 — Mémoire du génocide juif",sections:[
+{h:"Construction mémorielle",content:"1945-46 : Nuremberg. <b>1961</b> : procès Eichmann (tournant). 1972 : Paxton.<br><b>1990</b> : loi Gayssot. <b>1995</b> : Chirac. <b>2016</b> : Hollande (Tsiganes).<br>Mémoriaux : <b>Yad Vashem</b>, Auschwitz. Négationnisme : Faurisson (condamné)."},
+]},
+{t:"t5",title:"Thème 5 — Environnement : exploitation et protection",sections:[
+{h:"Notions clés",content:"<b>Anthropocène</b> (Crutzen 2000). <b>Empreinte écologique</b> : 2,75 ha/hab vs <b>biocapacité</b> : 1,63.<br><b>Dév. durable</b> (Brundtland 1987). <b>Préservation</b> (Muir) vs <b>Conservation</b> (Pinchot)."},
+{h:"3 ruptures",content:"1. <b>Néolithique</b> (~10 000 av. JC) : agriculture, déforestation.<br>2. <b>Rév. industrielle</b> (fin XVIIIe) : fossiles, pollution, urbanisation.<br>3. <b>Anthropocène</b> (XXe) : grande accélération, GES, 6e extinction."},
+{h:"Forêt française",content:"<b>1669</b> : Colbert (1er code forestier pour la Marine). XIXe : exploitation (industrie). <b>1861</b> : Fontainebleau (1re forêt protégée). Auj. : 31% du territoire, 24M ha. ONF gère."},
+{h:"Protection",content:"<b>1971</b> : 1er ministère env. + Greenpeace. <b>1972</b> : Stockholm + Meadows. <b>1976</b> : 1re loi env. France.<br>4 scénarios : durabilisme, décroissance, effondrement, chaos."},
+]},
+{t:"t5",title:"Thème 5 — Changement climatique",sections:[
+{h:"Fluctuations passées",content:"<b>900-1300</b> : Optimum médiéval (Vikings au Groenland).<br><b>XIVe-mi XIXe</b> : Petit Âge Glaciaire (famines, glaciers Chamonix).<br>Méthodes : dendrochronologie, vendanges, carottes glaciaires."},
+{h:"Réchauffement actuel",content:"+1°C depuis 1880. <b>GES</b> : énergie 35%, industrie 18%, transports 14%, agriculture 14%, déforestation 10%.<br>Conséquences : désertification, fonte glaces, montée eaux (+26-98cm d'ici 2100), 6e extinction, 140M migrants d'ici 2050."},
+{h:"Climat = facteur de conflits",content:"<b>Nature 2019</b> : 3-20% des conflits liés au climat. Avec +4°C → x5.<br><b>Valantin</b> : sécheresse 2006-11 → guerre en Syrie. Arctique : tensions Russie/Canada/USA/Danemark."},
+{h:"Gouvernance mondiale",content:"1972 Stockholm → 1988 GIEC → 1992 Rio (CCNUCC) → <b>1997 Kyoto</b> (-5,2% GES) → <b>2015 COP21 Paris</b> (+2°C max).<br>Trump se retire 2017. Biden réintègre 2022."},
+]},
+{t:"t5",title:"Thème 5 — USA et environnement",sections:[
+{h:"Nature dans l'identité US",content:"<b>Wilderness</b> = ADN américain. Transcendantalisme (Emerson, Thoreau).<br>Turner : la <b>Frontier</b> a forgé l'esprit américain. Conquête de l'Ouest, ruée vers l'or."},
+{h:"Exploitation → catastrophes",content:"Exploitation intensive : bois, charbon, pétrole (1859). Forêts = 10% du niveau originel.<br><b>Dust Bowl</b> (1930s). Three Mile Island (1979). Exxon Valdez. Rust Belt."},
+{h:"Protection précoce",content:"<b>Muir</b> : Sierra Club (1892), préservation. <b>Pinchot</b> : conservation.<br><b>Yosemite</b> (1864), <b>Yellowstone</b> (1872). <b>T. Roosevelt</b> : cause nationale, 675K km² forêts classées.<br>EPA, Clean Air Act (1970), Clean Water Act (1972). ~300 lois dans les années 1980-90."},
+{h:"Climatoscepticisme et tensions",content:"<b>Trump</b> : retire Accord Paris, lobbys charbon. 27% Républicains y croient.<br><b>Oreskes</b> : <em>Les Marchands de doute</em> (stratégie tabac appliquée au climat).<br>Contre-pouvoirs : <b>Californie</b> (carbone neutre 2045), <b>Chicago</b> (ville verte), Al Gore.<br>Tensions : <b>Alaska</b> (pétrole vs ours polaires vs Amérindiens), <b>gaz de schiste</b> (fracturation hydraulique)."},
+]},
+// T1 Axe 1
+{t:"t1",title:"Thème 1 — Axe 1 : Conquête, puissance et rivalités",sections:[
+{h:"Puissance maritime",content:"<b>Bataille Delta du Nil</b> (~1180 av. JC) : plus ancienne. <b>Royal Navy</b> dominante XVIIe-XXe. <b>Sea power</b> = puissance par la mer.<br>3 guerres navales : <b>escadre</b> (flotte), <b>course</b> (commerce), <b>contre les terres</b> (bombardement)."},
+{h:"Course à l'espace",content:"Guerre froide = compétition idéologique. 1957 <b>Spoutnik</b> → 1958 <b>NASA</b> → 1961 <b>Gagarine</b> → 1969 <b>Apollo 11</b>.<br>= <b>soft power</b> (prestige, propagande). Noms : cosmonaute (URSS), astronaute (USA), spationaute (FR), taïkonaute (Chine)."},
+{h:"France et espace",content:"<b>Véronique</b> (1948), <b>De Gaulle</b> développe, <b>Astérix</b> (1965, 5e pays), Pompidou → <b>ESA</b>."},
+{h:"Dissuasion nucléaire",content:"<b>TNP</b> (1970) : 190 pays. ~12 000 armes. <b>SNLE</b> : 437 déployés. USS Nautilus (1954) : 1er sous-marin nucléaire.<br>IDS 'guerre des étoiles' (Reagan 1980). Armée de l'air et de l'espace (France, E-U 2019). Budget France : 31,6 Md€."},
+]},
+// T1 Axe 2
+{t:"t1",title:"Thème 1 — Axe 2 : Enjeux diplomatiques et coopérations",sections:[
+{h:"ISS",content:"Habitable 2001. Recherche (cancer, apesanteur). <b>Thomas Pesquet</b>. Symbole post-guerre froide.<br><b>Limites</b> : USA = 76%, <b>Chine exclue</b>, vieillissante (2031), conflits d'ego."},
+{h:"Coopérations",content:"<b>Régionale</b> : ASEAN, UE. <b>Bilatérale</b> : Liban-Chypre (gaz). <b>Étatique</b> : conférences, conventions. <b>Paix</b> : OTAN, SALT, ONU, CIJ. <b>Scientifique</b> : NASA, climat."},
+{h:"Senkaku",content:"Japon/Chine/Taïwan. 1895 → 1945 (USA) → 1971 (Japon). <b>Causes</b> : revendications historiques, ZEE, hydrocarbures, bases US, rivalités régionales."},
+{h:"New Space",content:"<b>Space Act</b> (2015) : entreprises privées exploitent l'espace (contradictoire traité Washington).<br><b>SpaceX</b> (Musk), <b>Blue Origin</b> (Bezos), <b>Virgin Galactic</b>. Plus de ressources que certains États."},
+]},
+// T3 Axe conclusif
+{t:"t3",title:"Thème 3 — Axe conclusif : Histoire et mémoire face aux conflits",sections:[
+{h:"I. Histoire partiale en temps de guerre",content:"Historien manque de <b>recul</b>, sources inaccessibles (<b>secret d'État</b>). <b>Propagande</b> : chaque camp rejette la faute.<br>Ex : <b>Henri Alleg</b>, <em>La Question</em> (1958) — témoignage torture, interdit. Explications simplistes en temps de guerre."},
+{h:"II. Les vainqueurs écrivent l'histoire",content:"Art. 231 Versailles : responsabilité allemande (132 Md marks-or) → <b>Diktat</b> → montée nazisme.<br>FLN = seul acteur indépendance (oublie MNA). Staline efface Trotski des photos.<br><b>Mémoires conflictuelles</b> : harkis/pieds-noirs/militaires. <b>Résistancialisme</b> (Rousso). <b>Mosse</b> : expérience combattante exacerbe les haines."},
+{h:"III. Apaisement et vérité",content:"<b>Fritz Fischer</b> (1961) : historien ALLEMAND montre responsabilité IIe Reich → scandale.<br><b>Reconnaissance</b> : Chirac 1995, 1999 guerre Algérie, 2012 Hollande, 2018 Macron (Audin).<br><b>Rapprochement franco-allemand</b> : CECA 1951, De Gaulle-Adenauer 1962, Kohl-Mitterrand Verdun 1984, Willy Brandt Varsovie 1970.<br><b>Mais</b> : Algérie toujours tendue ('ennemi éternel' 2021), génocide arménien non reconnu par Turquie."},
+]},
+];
+
+// Feynman subjects
+const FEYNMAN=[
+{subject:"Explique la différence entre guerre absolue et guerre réelle selon Clausewitz",answer:"Guerre absolue = concept théorique où on veut anéantir totalement l'ennemi (ex : guerres napoléoniennes, 2GM — mobilisation totale, buts idéologiques).\n\nGuerre réelle = ce qui se passe vraiment — la guerre est proportionnée aux objectifs politiques, on s'arrête quand le but est atteint (ex : guerre de Sept Ans — objectifs territoriaux limités, la négociation prime).\n\nClausewitz dit aussi que la guerre est toujours soumise au 'brouillard de la guerre' : les incertitudes empêchent de suivre le plan prévu."},
+{subject:"Explique ce qu'est la Convention de Montego Bay et pourquoi elle est importante",answer:"Convention de 1982 qui définit le droit de la mer :\n- Eaux territoriales : 12 milles (22 km) = territoire de l'État\n- Zone contiguë : 24 milles = zone de contrôle\n- ZEE : 200 milles (370 km) = droit d'exploiter les ressources\n- Haute mer : n'appartient à personne = biens communs\n\nImportante car elle réglemente l'accès aux ressources marines et la souveraineté. Problème : la Chine ne la respecte pas (ligne des 9 traits), et certains pays ne l'ont pas signée (dont les USA)."},
+{subject:"Explique la différence entre Histoire et Mémoire",answer:"Histoire = démarche scientifique, collective, critique. Les historiens cherchent la vérité en croisant des sources multiples, avec du recul. C'est objectif (ou ça essaie de l'être).\n\nMémoire = démarche subjective, émotionnelle, sélective. C'est le vécu des individus ou des groupes. Elle peut être manipulée ou disparaître.\n\nRicoeur dit qu'il n'y a 'pas d'histoire sans mémoire' : les deux sont complémentaires. Mais elles peuvent aussi entrer en conflit (ex : le résistancialisme de Rousso = mythe mémoriel contredit par l'historien Paxton)."},
+{subject:"Explique le conflit israélo-palestinien en 5 dates clés",answer:"1948 : Création d'Israël → Nakba (catastrophe pour les Palestiniens), guerre immédiate, Israël gagne.\n\n1967 : Guerre des Six Jours → Israël occupe le Sinaï, Gaza, la Cisjordanie et le Golan. Résolution 242 de l'ONU.\n\n1973 : Guerre du Kippour → Égypte et Syrie attaquent, ONU intervient.\n\n1978 : Accords de Camp David → 1re paix entre Israël et l'Égypte (sous égide américaine).\n\n1993 : Accords d'Oslo → reconnaissance mutuelle Israël-OLP, mais la paix n'est toujours pas atteinte."},
+{subject:"Explique le concept d'Anthropocène et ses débats",answer:"Anthropocène = terme forgé par Paul Crutzen (Nobel chimie, 2000). L'idée : l'humanité a tellement transformé la planète qu'on est entré dans une nouvelle ère géologique.\n\nDébat sur la date de début :\n- Néolithique (~10 000 av. JC) : agriculture = 1re transformation\n- Révolution industrielle (fin XVIIIe) : fossiles, pollution\n- 1945 : essais nucléaires, 'grande accélération'\n\nDébat sur le nom :\n- Capitalocène (Jason Moore) : c'est le capitalisme le responsable\n- Occidentalocène (Bonneuil) : c'est l'Occident industrialisé\n- Thanatocène : l'ère de la destruction (Bonneuil et Fressoz)\n\nLa Commission de stratigraphie n'a pas encore officiellement reconnu l'Anthropocène comme ère géologique."},
+{subject:"Explique le rôle de la justice dans l'apaisement des mémoires (Nuremberg, Rwanda)",answer:"Nuremberg (1945-46) : 1er tribunal international. Reconnaît les crimes contre l'humanité. Crée le principe de responsabilité individuelle : on ne peut pas se cacher derrière les ordres.\n\nRwanda (1994) : génocide des Tutsis (~1M morts en 100 jours). TPIR créé par l'ONU : 93 jugés.\nMais aussi les tribunaux Gacaca : justice communautaire locale, 1,9M de cas traités. Pour : réconciliation, comprendre qui est coupable. Contre : absence d'avocats, 'amnistie déguisée'.\n\nCPI (1998) : tribunal mondial permanent. Mais bilan mitigé : 8 condamnations en 20 ans, USA/Russie/Chine absents.\n\nLa justice aide à apaiser les mémoires en établissant les faits et en donnant la parole aux victimes, mais elle ne suffit pas à construire la paix."},
+{subject:"Explique pourquoi les USA sont un paradoxe environnemental",answer:"D'un côté : 1er pays à créer un parc national (Yellowstone 1872), environ 300 lois environnementales dans les années 1980-90, EPA puissante, Al Gore engagé.\n\nDe l'autre : 2e émetteur mondial de GES, lobbys pétroliers très puissants, climatoscepticisme fort (27% Républicains), Trump retire les USA de l'Accord de Paris en 2017.\n\nCe paradoxe vient de l'identité même du pays : la nature (wilderness) est sacrée MAIS l'exploitation des ressources est au coeur du rêve américain (conquête de l'Ouest, pétrole, gaz de schiste).\n\nAujourd'hui, ce sont surtout les États fédérés (Californie : carbone neutre 2045) et les villes (Chicago) qui agissent, compensant le recul fédéral."},
+{subject:"Explique la stratégie de puissance de la Chine sur les mers et dans l'espace",answer:"Sur les mers :\n- 1re marine mondiale (285 000 marins vs 200 000 US)\n- Ligne des 9 traits : revendique quasi toute la mer de Chine du Sud\n- Poldérisation : construit des îles artificielles → bases militaires ('grande muraille de sable')\n- Nouvelle route de la soie : réseau mondial d'infrastructures → crée des dépendances (piège de la dette : Sri Lanka, Djibouti)\n\nDans l'espace :\n- Station spatiale permanente (2022) car exclue de l'ISS\n- Objectif : 1re puissance spatiale d'ici 2045\n- 1er échantillon lunaire ramené (2020)\n- Livre blanc 2016 : nouvelle ambition\n\nStratégie globale : la Chine dispose de la capacité de 'faire, faire faire, empêcher de faire et refuser de faire'."},
+];
+
+// ===== STATE =====
+let progress=JSON.parse(localStorage.getItem('hggsp_progress')||'{}');
+if(!progress.quizHistory)progress.quizHistory=[];
+if(!progress.cardRatings)progress.cardRatings={};
+if(!progress.totalQuestions)progress.totalQuestions=0;
+if(!progress.totalCorrect)progress.totalCorrect=0;
+function saveProgress(){localStorage.setItem('hggsp_progress',JSON.stringify(progress))}
+
+let cQuiz=[],qIdx=0,qScore=0,answered=false;
+let cFlash=[],fIdx=0;
+let testTimer=null,testSec=1500;
+let currentMode='quiz';
+const THEMES={all:"Tous",t1:"T1 Espaces",t2:"T2 Guerre/Paix",t3:"T3 Memoires",t5:"T5 Environnement"};
+const THEME_KEYS={all:"all",t1:"t1",t2:"t2",t3:"t3",t5:"t5"};
+
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+// ===== STREAK =====
+function updateStreak(){
+  const streakData=JSON.parse(localStorage.getItem('hggsp_streak')||'{}');
+  const today=new Date().toISOString().slice(0,10);
+  if(streakData.lastDate===today){
+    // Already visited today
+  } else {
+    const yesterday=new Date(Date.now()-86400000).toISOString().slice(0,10);
+    if(streakData.lastDate===yesterday){
+      streakData.count=(streakData.count||0)+1;
+    } else {
+      streakData.count=1;
+    }
+    streakData.lastDate=today;
+    localStorage.setItem('hggsp_streak',JSON.stringify(streakData));
+  }
+  const count=streakData.count||1;
+  document.getElementById('streak-text').textContent=count+' jour'+(count>1?'s':'')+' de suite';
+}
+updateStreak();
+
+// ===== MODE SWITCH =====
+function switchMode(m){
+  currentMode=m;
+  // Desktop nav
+  document.querySelectorAll('.nav-tab').forEach((t,i)=>t.classList.toggle('active',['quiz','flashcards','fiches','feynman','test','progress'][i]===m));
+  // Mobile nav
+  document.querySelectorAll('.mobile-nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.mode===m));
+  // Sections
+  ['quiz','flashcards','fiches','feynman','test','progress'].forEach(id=>{
+    const el=document.getElementById(id+'-mode');
+    if(el){
+      const show=id===m;
+      el.classList.toggle('hidden',!show);
+      if(show)el.style.animation='none',el.offsetHeight,el.style.animation='fadeIn .35s ease';
+    }
+  });
+  if(m==='flashcards')initFlash();
+  if(m==='fiches')initFiches();
+  if(m==='feynman')newFeynman();
+  if(m==='progress')showProgress();
+}
+
+// ===== THEME BUTTONS =====
+function makeThemeBtns(containerId,handler){
+  const c=document.getElementById(containerId);if(!c)return;
+  c.innerHTML='';Object.entries(THEMES).forEach(([k,v])=>{
+    const b=document.createElement('button');
+    b.className='theme-btn'+(k==='all'?' active':'');
+    b.textContent=v;
+    b.setAttribute('data-theme',k);
+    b.onclick=()=>{c.querySelectorAll('.theme-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');handler(k)};
+    c.appendChild(b);
+  });
+}
+
+// ===== QUIZ =====
+function initQuiz(t){
+  cQuiz=shuffle((t==='all'?Q:Q.filter(q=>q.t===t)).slice());qIdx=0;qScore=0;answered=false;
+  document.getElementById('quiz-result').classList.add('hidden');showQ();
+}
+function showQ(){
+  if(qIdx>=cQuiz.length){showQResult();return}
+  const q=cQuiz[qIdx];answered=false;
+  document.getElementById('quiz-progress').style.width=((qIdx/cQuiz.length)*100)+'%';
+  let h=`<div class="question"><strong>Q${qIdx+1}/${cQuiz.length}</strong> — ${q.q}</div><div class="options">`;
+  q.o.forEach((o,i)=>{h+=`<div class="option" onclick="answerQ(${i})" data-idx="${i}">${o}</div>`});
+  h+=`</div><div class="explanation" id="expl">${q.e}</div>`;
+  document.getElementById('quiz-area').innerHTML=h;
+}
+function answerQ(i){
+  if(answered)return;answered=true;const q=cQuiz[qIdx];
+  document.querySelectorAll('.option').forEach((o,j)=>{o.classList.add('disabled');if(j===q.a)o.classList.add('correct');if(j===i&&i!==q.a)o.classList.add('wrong')});
+  if(i===q.a)qScore++;
+  progress.totalQuestions++;if(i===q.a)progress.totalCorrect++;saveProgress();
+  document.getElementById('expl').classList.add('show');
+  setTimeout(()=>{qIdx++;showQ()},2000);
+}
+function showQResult(){
+  const pct=Math.round((qScore/cQuiz.length)*100);const cls=pct>=70?'score-good':pct>=50?'score-ok':'score-bad';
+  progress.quizHistory.push({date:new Date().toLocaleString('fr-FR'),score:qScore,total:cQuiz.length,pct});saveProgress();
+  document.getElementById('quiz-area').innerHTML='';document.getElementById('quiz-progress').style.width='100%';
+  const r=document.getElementById('quiz-result');r.classList.remove('hidden');
+  r.innerHTML=`<div class="score-big ${cls}">${qScore}/${cQuiz.length} (${pct}%)</div>
+  <div class="stats"><div class="stat"><div class="stat-num">${pct}%</div><div class="stat-label">Score</div></div>
+  <div class="stat"><div class="stat-num">${qScore}</div><div class="stat-label">Correct</div></div>
+  <div class="stat"><div class="stat-num">${cQuiz.length-qScore}</div><div class="stat-label">Erreurs</div></div></div>
+  <div style="text-align:center;margin-top:16px"><button class="btn" onclick="initQuiz('all')">Recommencer</button></div>`;
+}
+
+// ===== FLASHCARDS =====
+function initFlash(t){
+  t=t||'all';
+  cFlash=t==='all'?shuffle(FC.slice()):shuffle(FC.filter(f=>f.t===t).slice());
+  // Sort by difficulty (unknown first)
+  cFlash.sort((a,b)=>(progress.cardRatings[a.f]||0)-(progress.cardRatings[b.f]||0));
+  fIdx=0;showFC();updateFlashStats();
+}
+function showFC(){
+  if(!cFlash.length)return;const c=cFlash[fIdx];
+  document.getElementById('flash-counter').textContent=`${fIdx+1} / ${cFlash.length}`;
+  document.getElementById('flash-front').textContent=c.f;
+  document.getElementById('flash-back').textContent=c.b;
+  document.getElementById('flashcard').classList.remove('flipped');
+  document.getElementById('confidence-btns').style.display='none';
+}
+function flipCard(){document.getElementById('flashcard').classList.toggle('flipped');document.getElementById('confidence-btns').style.display='flex'}
+function nextCard(){fIdx=(fIdx+1)%cFlash.length;showFC()}
+function prevCard(){fIdx=(fIdx-1+cFlash.length)%cFlash.length;showFC()}
+function rateCard(r){progress.cardRatings[cFlash[fIdx].f]=r;saveProgress();updateFlashStats();nextCard()}
+function updateFlashStats(){
+  let k=0,u=0,n=0;cFlash.forEach(c=>{const r=progress.cardRatings[c.f];if(r===2)k++;else if(r===1)u++;else n++});
+  document.getElementById('fs-total').textContent=cFlash.length;
+  document.getElementById('fs-known').textContent=k;
+  document.getElementById('fs-unsure').textContent=u;
+  document.getElementById('fs-unknown').textContent=n;
+}
+
+// ===== FICHES =====
+function initFiches(t){
+  t=t||'all';const area=document.getElementById('fiches-area');
+  const data=t==='all'?FICHES:FICHES.filter(f=>f.t===t);
+  area.innerHTML=data.map(f=>`<div class="fiche-block" data-theme="${f.t}" data-search="${(f.title+' '+f.sections.map(s=>s.h+' '+s.content).join(' ')).toLowerCase()}">
+  <h3>${f.title}</h3>
+  ${f.sections.map(s=>`<div class="fiche"><h4>${s.h}</h4><div>${s.content}</div></div>`).join('')}
+  </div>`).join('');
+}
+function filterFiches(){
+  const q=document.getElementById('fiche-search').value.toLowerCase();
+  document.querySelectorAll('.fiche-block').forEach(b=>{b.style.display=b.dataset.search.includes(q)?'':'none'});
+}
+
+// ===== FEYNMAN =====
+let currentFeynman=null;
+function newFeynman(){
+  currentFeynman=FEYNMAN[Math.floor(Math.random()*FEYNMAN.length)];
+  document.getElementById('feynman-subject').textContent=currentFeynman.subject;
+  document.getElementById('feynman-answer').value='';
+  document.getElementById('feynman-answer-reveal').classList.add('hidden');
+}
+function revealFeynman(){
+  document.getElementById('feynman-correct').textContent=currentFeynman.answer;
+  document.getElementById('feynman-answer-reveal').classList.remove('hidden');
+}
+
+// ===== TEST BLANC =====
+const TIMER_CIRCUMFERENCE=2*Math.PI*72; // ~452.39
+function startTest(){
+  document.getElementById('test-setup').classList.add('hidden');
+  document.getElementById('test-area').classList.remove('hidden');
+  document.getElementById('test-result').classList.add('hidden');
+  const qs=shuffle(Q.slice()).slice(0,25);testSec=1500;
+  // Init ring
+  const ring=document.getElementById('timer-ring-fill');
+  ring.style.strokeDasharray=TIMER_CIRCUMFERENCE;
+  ring.style.strokeDashoffset='0';
+
+  let h='';qs.forEach((q,i)=>{
+    h+=`<div class="card" style="margin-bottom:14px"><div class="question"><strong>Q${i+1}.</strong> ${q.q}</div><div class="options">`;
+    q.o.forEach((o,j)=>{h+=`<div class="option" data-q="${i}" data-a="${j}" onclick="selTest(this,${i},${j})">${o}</div>`});h+='</div></div>'});
+  document.getElementById('test-questions').innerHTML=h;
+  window._tQ=qs;window._tA=new Array(25).fill(-1);
+  updTimer();testTimer=setInterval(()=>{testSec--;updTimer();if(testSec<=0){clearInterval(testTimer);submitTest()}},1000);
+}
+function updTimer(){
+  const m=Math.floor(testSec/60),s=testSec%60;
+  const timerText=document.getElementById('timer');
+  timerText.textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  // Update classes
+  const cls=testSec<180?'danger':testSec<420?'warning':'';
+  timerText.className='timer-text'+(cls?' '+cls:'');
+  // Update ring
+  const ring=document.getElementById('timer-ring-fill');
+  const offset=TIMER_CIRCUMFERENCE*(1-testSec/1500);
+  ring.style.strokeDashoffset=offset;
+  ring.className='ring-fill'+(cls?' '+cls:'');
+  // Progress bar
+  document.getElementById('test-progress').style.width=((1-testSec/1500)*100)+'%';
+}
+function selTest(el,qi,ai){
+  document.querySelectorAll(`[data-q="${qi}"]`).forEach(o=>{o.style.borderColor='';o.style.background=''});
+  el.style.borderColor='var(--accent)';el.style.background='rgba(212,165,116,.1)';window._tA[qi]=ai;
+}
+function submitTest(){
+  if(testTimer)clearInterval(testTimer);const qs=window._tQ,ans=window._tA;
+  let sc=0;ans.forEach((a,i)=>{if(a===qs[i].a)sc++});const pct=Math.round((sc/qs.length)*100);const cls=pct>=70?'score-good':pct>=50?'score-ok':'score-bad';
+  progress.quizHistory.push({date:new Date().toLocaleString('fr-FR'),score:sc,total:25,pct,type:'test'});
+  progress.totalQuestions+=25;progress.totalCorrect+=sc;saveProgress();
+  document.getElementById('test-area').classList.add('hidden');const r=document.getElementById('test-result');r.classList.remove('hidden');
+  let rev='';qs.forEach((q,i)=>{const ok=ans[i]===q.a;
+    rev+=`<div class="test-review-item ${ok?'test-review-ok':'test-review-fail'}">
+    <strong>Q${i+1}.</strong> ${q.q}<br><span style="color:${ok?'var(--green)':'var(--red)'}">&#8594; ${ans[i]>=0?q.o[ans[i]]:'Pas repondu'}</span>
+    ${!ok?'<br><span style="color:var(--green)">&#10003; '+q.o[q.a]+'</span>':''}
+    <br><small style="color:var(--muted)">${q.e}</small></div>`});
+  r.innerHTML=`<div class="score-big ${cls}">${sc}/25 (${pct}%)</div>
+  <div class="stats"><div class="stat"><div class="stat-num">${pct}%</div><div class="stat-label">Score</div></div>
+  <div class="stat"><div class="stat-num">${Math.floor((1500-testSec)/60)}min</div><div class="stat-label">Temps</div></div>
+  <div class="stat"><div class="stat-num">${25-sc}</div><div class="stat-label">Erreurs</div></div></div>
+  <h3 style="margin:20px 0 10px">Correction detaillee</h3>${rev}
+  <div style="text-align:center;margin-top:18px"><button class="btn" onclick="document.getElementById('test-setup').classList.remove('hidden');document.getElementById('test-result').classList.add('hidden')">Nouveau test</button></div>`;
+}
+
+// ===== PROGRESSION =====
+function showProgress(){
+  const pct=progress.totalQuestions?Math.round((progress.totalCorrect/progress.totalQuestions)*100):0;
+  const clr=pct>=70?'var(--green)':pct>=50?'var(--orange)':'var(--red)';
+  const nCards=Object.keys(progress.cardRatings).length;
+  const known=Object.values(progress.cardRatings).filter(r=>r===2).length;
+
+  // Radial chart
+  const chartEl=document.getElementById('progress-chart');
+  const circumference=2*Math.PI*70;
+  const offset=circumference*(1-pct/100);
+  chartEl.innerHTML=`<div class="radial-chart">
+    <svg viewBox="0 0 180 180">
+      <circle class="chart-bg" cx="90" cy="90" r="70" stroke-width="12"/>
+      <circle class="chart-fill" cx="90" cy="90" r="70" stroke-width="12"
+        stroke="${pct>=70?'var(--green)':pct>=50?'var(--orange)':'var(--red)'}"
+        stroke-dasharray="${circumference}" stroke-dashoffset="${offset}"/>
+    </svg>
+    <div class="chart-label">
+      <span class="chart-pct">${pct}%</span>
+      <span class="chart-sub">Score global</span>
+    </div>
+  </div>`;
+
+  const gs=document.getElementById('global-stats');
+  gs.innerHTML=`<div class="stat"><div class="stat-num">${progress.totalQuestions}</div><div class="stat-label">Questions</div></div>
+  <div class="stat"><div class="stat-num">${progress.totalCorrect}</div><div class="stat-label">Bonnes rep.</div></div>
+  <div class="stat"><div class="stat-num">${known}/${nCards||FC.length}</div><div class="stat-label">Flashcards maitrisees</div></div>`;
+
+  const hEl=document.getElementById('quiz-history');
+  if(progress.quizHistory.length===0){hEl.innerHTML='<p style="color:var(--muted);font-size:.85rem;padding:8px 0">Aucun quiz encore. Lance-toi !</p>';}
+  else{hEl.innerHTML=progress.quizHistory.slice(-10).reverse().map(h=>{
+    const cls2=h.pct>=70?'badge-green':h.pct>=50?'badge-orange':'badge-red';
+    return`<div style="padding:10px 0;border-bottom:1px solid var(--card-border);font-size:.88rem">${h.date} — ${h.score}/${h.total} <span class="badge ${cls2}">${h.pct}%</span>${h.type==='test'?' <span class="badge badge-blue">Test blanc</span>':''}</div>`}).join('');}
+
+  const wEl=document.getElementById('weak-cards');
+  const weak=FC.filter(c=>(progress.cardRatings[c.f]||0)<2);
+  if(weak.length===0){wEl.innerHTML='<p style="color:var(--green);font-size:.88rem;padding:8px 0">Toutes les flashcards sont maitrisees !</p>';}
+  else{wEl.innerHTML=weak.slice(0,15).map(c=>{const r=progress.cardRatings[c.f];const cls2=r===1?'badge-orange':'badge-red';const label=r===1?'Hesite':'Pas su';
+    return`<div style="padding:6px 0;font-size:.88rem">${c.f} <span class="badge ${cls2}">${label}</span></div>`}).join('');}
+}
+
+// ===== KEYBOARD SHORTCUTS =====
+document.addEventListener('keydown',function(e){
+  // Quiz mode: 1-4 for answers
+  if(currentMode==='quiz'&&!answered&&e.key>='1'&&e.key<='4'){
+    const idx=parseInt(e.key)-1;
+    const opts=document.querySelectorAll('#quiz-area .option');
+    if(opts[idx])answerQ(idx);
+    return;
+  }
+  // Flashcard mode: arrows
+  if(currentMode==='flashcards'){
+    if(e.key==='ArrowRight'){nextCard();e.preventDefault()}
+    else if(e.key==='ArrowLeft'){prevCard();e.preventDefault()}
+    else if(e.key===' '||e.key==='Enter'){flipCard();e.preventDefault()}
+  }
+  // Enter to go next in quiz (after answer)
+  if(currentMode==='quiz'&&answered&&e.key==='Enter'){
+    qIdx++;showQ();e.preventDefault();
+  }
+});
+
+// ===== INIT =====
+makeThemeBtns('quiz-themes',initQuiz);
+makeThemeBtns('flash-themes',t=>initFlash(t));
+makeThemeBtns('fiche-themes',initFiches);
+initQuiz('all');
+</script>
+</body>
+</html>
